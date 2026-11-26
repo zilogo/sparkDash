@@ -1,6 +1,6 @@
 {
   "dialog": { "title": "设置", "close": "关闭", "loading": "正在加载…", "cancel": "取消", "save": "保存", "saving": "正在保存..." },
-  "appearance": { "title": "外观", "help": "立即在此设备上生效，并保存在此浏览器中。", "theme": "主题", "white": "白色", "light": "浅色", "dark": "深色", "oled": "OLED" },
+  "appearance": { "title": "外观", "help": "立即在此设备上生效，并保存在此浏览器中。", "theme": "主题", "white": "白色", "light": "浅色", "dark": "深色", "oled": "OLED", "karmaboxLight": "KarmaBox 浅色", "karmaboxDark": "KarmaBox 深色" },
   "refresh": { "title": "刷新频率", "help": "轮询每个节点的 GPU、CPU、内存、网络和 LLM 指标以及更新仪表盘的频率。远程节点通过 SSH 轮询，因此 1 秒的开销最大；存储和存活状态有各自更慢的检查。", "interval": "轮询间隔", "oneSecond": "1秒", "twoSeconds": "2秒", "fiveSeconds": "5秒", "tenSeconds": "10秒" },
   "sessionAge": { "title": "会话时间范围", "help": "隐藏早于所选时限的 Harness 会话。最长可选 14 天，不提供无限制选项。", "hours": "{{count}}小时", "days": "{{count}}天" },
   "harnessSessions": { "title": "Harness 会话", "help": "每台设备上的辅助服务列出 OpenClaw、OpenCode、oh-my-pi、Hermes 和 DeepSeek Harness 的会话。仪表盘仅保存辅助服务的地址和令牌。", "setup": "配置" },

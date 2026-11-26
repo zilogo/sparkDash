@@ -95,12 +95,16 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
+}
+/* Theme button glyph while a KarmaBox theme is on. */
+.theme-icon--brand {
+  color: var(--color-accent-text);
 }
 .brand__dash {
   font-weight: 450;
-  color: var(--color-muted);
+  color: var(--color-wordmark-accent, var(--color-muted));
 }
 
 /* Rail navigation */
@@ -707,12 +711,15 @@ body {
 }
 .btn--primary {
   border-color: transparent;
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
   font-weight: 600;
 }
 .btn--primary:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-fill-hover, var(--color-accent-hover));
+}
+.btn--primary:active:not(:disabled) {
+  background: var(--color-accent-fill-active, var(--color-accent-hover));
 }
 .btn--ghost {
   background: transparent;

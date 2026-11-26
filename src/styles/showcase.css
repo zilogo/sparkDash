@@ -31,7 +31,7 @@
   height: 1.7rem;
   padding: 0.35rem;
   border-radius: 8px;
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
   flex-shrink: 0;
 }
@@ -236,12 +236,15 @@
 }
 .showcase-btn--primary {
   border-color: transparent;
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
   font-weight: 600;
 }
 .showcase-btn--primary:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-fill-hover, var(--color-accent-hover));
+}
+.showcase-btn--primary:active:not(:disabled) {
+  background: var(--color-accent-fill-active, var(--color-accent-hover));
 }
 .showcase-btn--danger {
   border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);

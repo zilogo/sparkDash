@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { SunIcon, SunDimIcon, MoonIcon, MoonStarIcon } from "./ui/icons";
 
-type Theme = "white" | "light" | "dark" | "oled";
+type Theme = "white" | "light" | "dark" | "oled" | "karmabox-light" | "karmabox-dark";
 
-const THEME_CYCLE: Theme[] = ["white", "light", "dark", "oled"];
+const THEME_CYCLE: Theme[] = ["white", "light", "dark", "oled", "karmabox-light", "karmabox-dark"];
 
 const STORAGE_KEY = "sparkdash-theme";
 
@@ -62,13 +62,15 @@ export function ThemeSwitch() {
   }, []);
 
   const Icon =
-    theme === "white"
+    theme === "white" || theme === "karmabox-light"
       ? SunIcon
       : theme === "light"
         ? SunDimIcon
-        : theme === "dark"
+        : theme === "dark" || theme === "karmabox-dark"
           ? MoonIcon
           : MoonStarIcon;
+  // The KarmaBox themes share the sun / moon glyphs, drawn in the brand colour.
+  const brandTheme = theme === "karmabox-light" || theme === "karmabox-dark";
 
   return (
     <button
@@ -78,7 +80,7 @@ export function ThemeSwitch() {
       title={`Theme: ${theme}`}
       aria-label={`Switch theme (currently ${theme})`}
     >
-      <Icon className="h-3.5 w-3.5" />
+      <Icon className={brandTheme ? "h-3.5 w-3.5 theme-icon--brand" : "h-3.5 w-3.5"} />
     </button>
   );
 }

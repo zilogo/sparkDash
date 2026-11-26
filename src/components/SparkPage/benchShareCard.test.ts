@@ -19,6 +19,7 @@ import {
   shareCardStatus,
   shareCardSubtitle,
   type ShareCardContext,
+  type ShareCardTheme,
   type ShareCardModel,
 } from "./benchShareCard";
 import { copyCardImage, copyTextOnly, renderShareCardPng } from "./shareImage";
@@ -401,7 +402,7 @@ describe("share card themes", () => {
   const card = () => buildDecodeShareCard(decodeJob(), { llmPort: 8888, modelId: "m" });
 
   /** Every colour the painter assigns, in order. */
-  function fillColors(theme: "dark" | "light" | "white") {
+  function fillColors(theme: ShareCardTheme) {
     const colors: string[] = [];
     const ctx = fakeContext();
     let fill = "";
@@ -439,6 +440,18 @@ describe("share card themes", () => {
     expect(fillColors("dark")).toContain("#f4b942");
   });
 
+  it("paints the KarmaBox cards: white page with the logo-green tile, black page with gold", () => {
+    const light = fillColors("karmabox-light");
+    expect(light[0]).toBe("#ffffff");
+    expect(light).toContain("#00da90"); // logo tile
+    expect(light).toContain("#00745c"); // numbers in the darker green that reads on white
+    const dark = fillColors("karmabox-dark");
+    expect(dark[0]).toBe("#000000");
+    expect(dark).toContain("#0b0b0a"); // panel
+    expect(dark).toContain("#d4af37"); // gold tile
+    expect(dark).not.toContain("#f0b03a");
+  });
+
   it("defaults to the dark card", () => {
     const ctx = fakeContext();
     paintShareCard(ctx, card());
@@ -449,7 +462,7 @@ describe("share card themes", () => {
     const set = (t: string | null) =>
       t === null ? document.documentElement.removeAttribute("data-theme") : document.documentElement.setAttribute("data-theme", t);
     try {
-      for (const [theme, expected] of [["dark", "dark"], ["oled", "dark"], ["light", "light"], ["white", "white"], ["weird", "dark"], [null, "dark"]] as const) {
+      for (const [theme, expected] of [["dark", "dark"], ["oled", "dark"], ["light", "light"], ["white", "white"], ["karmabox-light", "karmabox-light"], ["karmabox-dark", "karmabox-dark"], ["weird", "dark"], [null, "dark"]] as const) {
         set(theme);
         expect(detectShareCardTheme()).toBe(expected);
       }
@@ -594,6 +607,8 @@ describe("quality share card", () => {
     expect(shareCardHeight(bigger)).toBeGreaterThan(shareCardHeight(m));
     const P = { success: "g", accent: "a", danger: "r", muted: "m" };
     expect([95, 90, 89.9, 70, 69.9, null].map((v) => qualityTierColor(P, v))).toEqual(["g", "g", "a", "a", "r", "m"]);
+    // A palette whose accent is green (KarmaBox Light) gives the middle band its own colour.
+    expect(qualityTierColor({ ...P, tierMid: "w" }, 80)).toBe("w");
   });
 });
 

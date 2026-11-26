@@ -158,7 +158,7 @@ Full history: [CHANGELOG.md](./CHANGELOG.md)
 | **Prometheus** | Opt-in `GET /metrics` export (see [Prometheus](#prometheus)) |
 | **Metrics history** | Opt-in (**Settings → Metrics history**): 48 h of 1-minute and 30 days of 15-minute avg/max per unit — GPU, memory headroom, CPU, RAM, network, LLM tok/s and KV fill — kept by the server across reloads and restarts and charted in a History panel on the unit page (1h–30d, shared crosshair). The 8 h GPU chart and 7-day Temps history are always on |
 | **Restart from the UI** | When the fleet changes and Energy needs a restart, a **Restart sparkDash** button restarts the Docker container (only offered when it can) |
-| **Themes** | Dark, light, cool white, OLED — neutral palettes, persisted in `localStorage` |
+| **Themes** | Dark, light, cool white, OLED — neutral palettes — plus KarmaBox Light and KarmaBox Dark, persisted in `localStorage` |
 | **Secrets** | SSH passwords AES-256-GCM encrypted; never in `sparks.json` or API responses |
 | **Docker-first** | Single privileged container for host metrics; prod and dev Compose files |
 | **Hot config** | Add / edit / remove / reorder Sparks from the UI with no process restart |
@@ -1153,8 +1153,12 @@ Choose a theme in **Settings → Appearance** (or the sun / moon button in the s
 | **Light** | Warm paper whites |
 | **White** | Cool neutral whites |
 | **OLED** | True black for OLED panels |
+| **KarmaBox Light** | White page with the KarmaBox logo green |
+| **KarmaBox Dark** | Black page, warm grey cards, gold accent |
 
 Choice is stored in `localStorage`.
+
+The two KarmaBox themes keep each brand colour in one group at the top of their block in `src/index.css` (`--brand-fill*` and `--brand*`); replace those values to re-skin a theme. In KarmaBox Light the logo green (`#00da90`) is too light for text or thin lines on white (1.84:1), so it fills the logo tile, primary buttons and toggles under dark text, while lines, focus rings and icons use `#00866a` and brand text `#00745c`. State colours (online, warning, danger, unknown) stay separate from the brand; KarmaBox Light uses a purer online green (`#1b7a31`) so it does not read as the logo green. `/kiosk?theme=karmabox-light` and `?theme=karmabox-dark` work too.
 
 ---
 

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /* ─── Design tokens ─────────────────────────────────────── */
-/* Four themes share one token set. Dark is the default (set on <html>).
+/* Six themes share one token set: four neutral ones and the two KarmaBox
+   themes further down. Dark is the default (set on <html>).
    Amber stays the brand accent. Semantic colors (success / warning / danger)
    are distinct hues from the accent so state never reads as "brand". */
 :root,
@@ -224,6 +225,160 @@
   --term-track: rgba(255, 255, 255, 0.08);
   --term-info: #7fb4ff;
   --term-accent: #f4b942;
+  --term-danger: #ff7a7e;
+
+  --body-gradient: var(--color-base);
+  --shell-gradient: none;
+}
+
+/* ─── KarmaBox themes ──────────────────────────────────── */
+/* Two brand themes next to the four neutral ones. Each starts with its brand
+   group: replace those values to re-skin the theme; everything below them
+   follows. Only these two themes set the optional --color-accent-fill*,
+   --color-wordmark-accent and --color-tier-mid tokens; the other themes fall
+   back to their accent, so they render exactly as before.
+
+   KarmaBox Light: white page, the logo's green (#00DA90). That green is only
+   1.84:1 on white, so it is a fill colour (logo tile, primary buttons,
+   toggles) under dark text; lines, rings and icons use a deeper teal-green
+   (>= 3.9:1) and text a darker one (>= 4.9:1). The logo green shares its hue
+   with "online", so this theme's success green moves to a purer green.
+
+   KarmaBox Dark: black page, warm grey layers for cards and dividers, gold
+   accent. The gold is the most yellow one that still reads as gold (OKLab hue
+   ~91), as far as possible from the warning orange (~50). */
+[data-theme="karmabox-light"] {
+  /* Brand group: logo green */
+  --brand-fill: #00da90;
+  --brand-fill-hover: #00c682;
+  --brand-fill-active: #00b175;
+  --on-brand-fill: #032b1d;
+  --brand: #00866a;
+  --brand-hover: #00745c;
+  --brand-soft: rgba(0, 218, 144, 0.16);
+  --brand-text: #00745c;
+
+  --color-accent-fill: var(--brand-fill);
+  --color-accent-fill-hover: var(--brand-fill-hover);
+  --color-accent-fill-active: var(--brand-fill-active);
+  --color-accent: var(--brand);
+  --color-accent-hover: var(--brand-hover);
+  --color-accent-soft: var(--brand-soft);
+  --color-accent-text: var(--brand-text);
+  --color-on-accent: var(--on-brand-fill);
+  --color-wordmark-accent: var(--brand-text);
+  /* A mid quality grade is a judgement, not decoration: never brand green next to "good" green. */
+  --color-tier-mid: var(--color-warning);
+
+  --color-base: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f5f7f6;
+  --color-surface-hover: #ebefed;
+  --color-border: #e2e7e4;
+  --color-border-strong: #c9d1cc;
+  --color-text: #101613;
+  --color-text-strong: #000000;
+  --color-muted: #57625c;
+  --color-muted-strong: #39423d;
+  --color-faint: #8b948f;
+  --color-danger: #cf3038;
+  --color-warning: #c85a10;
+  --color-success: #1b7a31;
+  --color-info: #2a6fdb;
+  --color-violet: #7a4fd8;
+  --color-grid: rgba(16, 22, 19, 0.06);
+  --color-mem-engine: #0891b2;
+  --color-mem-system: #6d28d9;
+  --color-mem-other: #8a8a8a;
+
+  --toggle-track-off: #b3bcb7;
+  --toggle-track-on: var(--brand-fill);
+  --toggle-dot: #ffffff;
+
+  --shadow-card: 0 1px 2px rgba(16, 30, 24, 0.05), 0 0 0 1px var(--color-border);
+  --shadow-card-hover: 0 6px 20px rgba(16, 30, 24, 0.1), 0 0 0 1px var(--color-border-strong);
+  --shadow-shell: 0 24px 60px rgba(16, 30, 24, 0.16);
+
+  --color-surface-glass: var(--color-surface);
+  --color-card-glass: var(--color-surface);
+  --color-overlay: rgba(16, 22, 19, 0.45);
+  --color-term: #f7f9f8;
+  --term-text: #1d2621;
+  --term-mid: #39423d;
+  --term-dim: #57625c;
+  --term-strong: #0a0f0c;
+  --term-line: rgba(16, 22, 19, 0.09);
+  --term-ctl: rgba(16, 22, 19, 0.18);
+  --term-ctl-hover: rgba(16, 22, 19, 0.4);
+  --term-track: rgba(16, 22, 19, 0.08);
+  --term-info: #2a6fdb;
+  --term-accent: var(--brand-text);
+  --term-danger: #cf3038;
+
+  --body-gradient: var(--color-base);
+  --shell-gradient: none;
+}
+
+[data-theme="karmabox-dark"] {
+  /* Brand group: black and gold */
+  --brand: #d4af37;
+  --brand-hover: #e2c25a;
+  --brand-active: #b8962c;
+  --brand-soft: rgba(212, 175, 55, 0.15);
+  --brand-text: #e0bf5c;
+  --on-brand: #1a1405;
+
+  --color-accent-fill-active: var(--brand-active);
+  --color-accent: var(--brand);
+  --color-accent-hover: var(--brand-hover);
+  --color-accent-soft: var(--brand-soft);
+  --color-accent-text: var(--brand-text);
+  --color-on-accent: var(--on-brand);
+  --color-wordmark-accent: var(--brand-text);
+
+  --color-base: #000000;
+  --color-surface: #0b0b0a;
+  --color-surface-elevated: #131210;
+  --color-surface-hover: #1b1a17;
+  --color-border: #24221e;
+  --color-border-strong: #37342e;
+  --color-text: #ece9e2;
+  --color-text-strong: #ffffff;
+  --color-muted: #8f8a80;
+  --color-muted-strong: #b8b3a8;
+  --color-faint: #5e5a52;
+  --color-danger: #ff5d62;
+  --color-warning: #ff914d;
+  --color-success: #3fd08f;
+  --color-info: #6ea8ff;
+  --color-violet: #b690ff;
+  --color-grid: rgba(255, 255, 255, 0.045);
+  --color-mem-engine: #3fd0e4;
+  --color-mem-system: #8f6ff0;
+  --color-mem-other: #9aa3af;
+
+  --toggle-track-off: #2c2a25;
+  --toggle-track-on: var(--brand);
+  --toggle-dot: #ece9e2;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--color-border);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--color-border-strong);
+  --shadow-shell: 0 30px 80px rgba(0, 0, 0, 0.8);
+
+  --color-surface-glass: var(--color-surface);
+  --color-card-glass: var(--color-surface);
+  --color-overlay: rgba(0, 0, 0, 0.7);
+  --color-term: #000000;
+  --term-text: #d6d1c7;
+  --term-mid: #b3ada2;
+  --term-dim: #8f8a80;
+  --term-strong: #f4f1ea;
+  --term-line: rgba(255, 255, 255, 0.07);
+  --term-ctl: rgba(255, 255, 255, 0.14);
+  --term-ctl-hover: rgba(255, 255, 255, 0.3);
+  --term-track: rgba(255, 255, 255, 0.08);
+  --term-info: #7fb4ff;
+  --term-accent: var(--brand-text);
   --term-danger: #ff7a7e;
 
   --body-gradient: var(--color-base);

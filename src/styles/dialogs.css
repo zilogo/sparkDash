@@ -430,7 +430,7 @@
   color: var(--color-on-accent);
 }
 .stepper__item.is-current b {
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
 }
 .stepper__item.is-current {
@@ -619,6 +619,23 @@
 .sw--oled {
   background: #000000;
   color: #e9ecf0;
+}
+/* KarmaBox swatches: the dot shows the theme's brand colour (logo green / gold). */
+.sw--karmabox-light {
+  background: #ffffff;
+  color: #101613;
+}
+.sw--karmabox-light .sw__dot {
+  background: #00da90;
+  opacity: 1;
+}
+.sw--karmabox-dark {
+  background: #000000;
+  color: #ece9e2;
+}
+.sw--karmabox-dark .sw__dot {
+  background: #d4af37;
+  opacity: 1;
 }
 .sw.is-on {
   border-color: var(--color-accent);
@@ -1077,12 +1094,15 @@
   background: var(--color-surface-hover);
 }
 .bench-btn--primary {
-  background: var(--color-accent);
+  background: var(--color-accent-fill, var(--color-accent));
   color: var(--color-on-accent);
   font-weight: 600;
 }
 .bench-btn--primary:hover:not(:disabled) {
-  background: var(--color-accent-hover);
+  background: var(--color-accent-fill-hover, var(--color-accent-hover));
+}
+.bench-btn--primary:active:not(:disabled) {
+  background: var(--color-accent-fill-active, var(--color-accent-hover));
 }
 .bench-btn:disabled {
   opacity: 0.5;
@@ -1515,8 +1535,8 @@
 }
 .qsel-item.is-on .qsel-card__check {
   border-color: var(--color-accent);
-  color: #1c1404;
-  background: var(--color-accent);
+  color: var(--color-on-accent);
+  background: var(--color-accent-fill, var(--color-accent));
 }
 .qsel-card__body {
   display: flex;
@@ -1748,6 +1768,9 @@
 }
 .q-bar.is-low > i {
   background: var(--color-danger);
+}
+.q-bar.is-ok > i {
+  background: var(--color-tier-mid, var(--color-accent));
 }
 .q-ring-pct {
   margin-left: 1px;

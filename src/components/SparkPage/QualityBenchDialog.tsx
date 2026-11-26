@@ -244,7 +244,7 @@ function qTier(p: number | null | undefined): "good" | "ok" | "low" | "none" {
   if (p == null || !Number.isFinite(p)) return "none";
   return p >= 90 ? "good" : p >= 70 ? "ok" : "low";
 }
-const TIER_COLOR = { good: "var(--color-success)", ok: "var(--color-accent)", low: "var(--color-danger)", none: "var(--color-muted)" } as const;
+const TIER_COLOR = { good: "var(--color-success)", ok: "var(--color-tier-mid, var(--color-accent))", low: "var(--color-danger)", none: "var(--color-muted)" } as const;
 
 function shortRunName(job: QualityBenchJob, fallback: string): string {
   return job.config.label || new Date(job.startedAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }) || fallback;

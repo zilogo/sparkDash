@@ -681,7 +681,7 @@ export const BOLT_POINTS: ReadonlyArray<readonly [number, number]> = [
   [12, 10],
 ];
 
-export type ShareCardTheme = "dark" | "light" | "white";
+export type ShareCardTheme = "dark" | "light" | "white" | "karmabox-light" | "karmabox-dark";
 
 interface Palette {
   /** Card background. */
@@ -700,6 +700,10 @@ interface Palette {
   accentText: string;
   /** Text / icon colour on an accent fill. */
   onAccent: string;
+  /** Large brand fills (the logo tile) when they differ from `accent`, e.g. the KarmaBox logo green. */
+  accentFill?: string;
+  /** Middle score band when it must not be the accent (default: `accent` / `accentText`). */
+  tierMid?: string;
   success: string;
   warning: string;
   danger: string;
@@ -759,17 +763,54 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     warning: "#c85a10",
     danger: "#cf3038",
   },
+  // KarmaBox Light: white page, logo green tile; bars and numbers use the darker greens.
+  "karmabox-light": {
+    bg: "#ffffff",
+    panel: "#ffffff",
+    panelBorder: "#e2e7e4",
+    rowBorder: "#ebefed",
+    badge: "#ebefed",
+    text: "#101613",
+    textStrong: "#000000",
+    muted: "#57625c",
+    accent: "#00866a",
+    accentText: "#00745c",
+    onAccent: "#032b1d",
+    accentFill: "#00da90",
+    tierMid: "#c85a10",
+    success: "#1b7a31",
+    warning: "#c85a10",
+    danger: "#cf3038",
+  },
+  // KarmaBox Dark: black page, warm grey panels, gold accent.
+  "karmabox-dark": {
+    bg: "#000000",
+    panel: "#0b0b0a",
+    panelBorder: "#24221e",
+    rowBorder: "#24221e",
+    badge: "#1b1a17",
+    text: "#ece9e2",
+    textStrong: "#ffffff",
+    muted: "#8f8a80",
+    accent: "#d4af37",
+    accentText: "#e0bf5c",
+    onAccent: "#1a1405",
+    success: "#3fd08f",
+    warning: "#ff914d",
+    danger: "#ff5d62",
+  },
 };
 
 /**
  * Card theme for the page as it is right now. The active app theme decides:
  * "dark" and "oled" give the dark card, "light" the light card, "white" the near-white
- * card (matching that theme's lighter page), and anything unknown falls back to dark.
+ * card (matching that theme's lighter page), the KarmaBox themes their own cards, and
+ * anything unknown falls back to dark.
  */
 export function detectShareCardTheme(): ShareCardTheme {
   if (typeof document === "undefined") return "dark";
   const t = document.documentElement.getAttribute("data-theme");
-  return t === "light" || t === "white" ? t : "dark";
+  return t === "light" || t === "white" || t === "karmabox-light" || t === "karmabox-dark" ? t : "dark";
 }
 
 /** Geist is bundled with the app; the rest is a safe fallback for odd environments. */
@@ -881,7 +922,7 @@ export function shareCardBarFractions(rows: readonly ShareCardRow[]): number[] |
 /** The brand tile: accent rounded square with the bolt outlined inside, like the sidebar logo. */
 function drawLogo(ctx: ShareCardContext, P: Palette, x: number, y: number, size: number): void {
   ctx.save();
-  ctx.fillStyle = P.accent;
+  ctx.fillStyle = P.accentFill ?? P.accent;
   ctx.beginPath();
   ctx.roundRect(x, y, size, size, size * 0.3);
   ctx.fill();
@@ -1147,15 +1188,15 @@ function paintFooter(ctx: ShareCardContext, P: Palette, model: ShareCardModel, l
 }
 
 /** Score band colours, like the app's results page: green from 90, amber from 70, red below. */
-export function qualityTierColor(P: { success: string; accent: string; danger: string; muted: string }, pct: number | null): string {
+export function qualityTierColor(P: { success: string; accent: string; danger: string; muted: string; tierMid?: string }, pct: number | null): string {
   if (pct == null || !Number.isFinite(pct)) return P.muted;
-  return pct >= 90 ? P.success : pct >= 70 ? P.accent : P.danger;
+  return pct >= 90 ? P.success : pct >= 70 ? (P.tierMid ?? P.accent) : P.danger;
 }
 
 /** Text colour for a score: the band's colour, using the darker amber so it reads on light cards. */
 function qualityTextColor(P: Palette, pct: number | null): string {
   if (pct == null || !Number.isFinite(pct)) return P.muted;
-  return pct >= 90 ? P.success : pct >= 70 ? P.accentText : P.danger;
+  return pct >= 90 ? P.success : pct >= 70 ? (P.tierMid ?? P.accentText) : P.danger;
 }
 
 /**

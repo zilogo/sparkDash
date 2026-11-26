@@ -14,7 +14,7 @@ import { formatCtx } from "../OverviewPage/fleetStats";
 
 /** How the unit grid uses the screen: `shrink` fits every card on one screen, `scroll` gives each a fixed shape and scrolls. */
 export type KioskFit = "shrink" | "scroll";
-export type KioskTheme = "white" | "light" | "dark" | "oled";
+export type KioskTheme = "white" | "light" | "dark" | "oled" | "karmabox-light" | "karmabox-dark";
 
 export interface KioskOptions {
   fit: KioskFit;
@@ -24,7 +24,7 @@ export interface KioskOptions {
   theme: KioskTheme | null;
 }
 
-const THEMES: readonly KioskTheme[] = ["white", "light", "dark", "oled"];
+const THEMES: readonly KioskTheme[] = ["white", "light", "dark", "oled", "karmabox-light", "karmabox-dark"];
 
 /** Read `?fit=`, `?cols=` and `?theme=` from a URL query; anything unrecognised keeps the default. */
 export function parseKioskOptions(search: string): KioskOptions {

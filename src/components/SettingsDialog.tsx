@@ -72,7 +72,7 @@ function useEscape(onClose: () => void) {
   }, [onClose]);
 }
 
-type ThemeId = "white" | "light" | "dark" | "oled";
+type ThemeId = "white" | "light" | "dark" | "oled" | "karmabox-light" | "karmabox-dark";
 
 type SettingsError = string | { kind: "mqttUrl"; url: string } | { kind: "mqttCredentials" };
 
@@ -84,6 +84,8 @@ const THEME_CHOICES: Array<{ id: ThemeId; bg: string; fg: string; accent: string
   { id: "light", bg: "#eaedf1", fg: "#12161c", accent: "#e8a21c" },
   { id: "dark", bg: "#12151a", fg: "#e9ecf0", accent: "#f0b03a" },
   { id: "oled", bg: "#000000", fg: "#e9ecf0", accent: "#f0b03a" },
+  { id: "karmabox-light", bg: "#ffffff", fg: "#101613", accent: "#00da90" },
+  { id: "karmabox-dark", bg: "#000000", fg: "#ece9e2", accent: "#d4af37" },
 ];
 
 function readTheme(): ThemeId {
@@ -135,6 +137,8 @@ export function SettingsDialog({ open, onClose, onSaved, onOpenHarness, serverVe
       case "light": return t("appearance.light");
       case "dark": return t("appearance.dark");
       case "oled": return t("appearance.oled");
+      case "karmabox-light": return t("appearance.karmaboxLight");
+      case "karmabox-dark": return t("appearance.karmaboxDark");
     }
   };
   const pollLabel = (value: number) => {
