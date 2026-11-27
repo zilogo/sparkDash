@@ -1154,11 +1154,13 @@ Choose a theme in **Settings → Appearance** (or the sun / moon button in the s
 | **White** | Cool neutral whites |
 | **OLED** | True black for OLED panels |
 | **KarmaBox Light** | White page with the KarmaBox logo green |
-| **KarmaBox Dark** | Black page, warm grey cards, gold accent |
+| **KarmaBox Dark** | Black page, stepped green-grey cards, the logo green |
 
 Choice is stored in `localStorage`.
 
-The two KarmaBox themes keep each brand colour in one group at the top of their block in `src/index.css` (`--brand-fill*` and `--brand*`); replace those values to re-skin a theme. In KarmaBox Light the logo green (`#00da90`) is too light for text or thin lines on white (1.84:1), so it fills the logo tile, primary buttons and toggles under dark text, while lines, focus rings and icons use `#00866a` and brand text `#00745c`. State colours (online, warning, danger, unknown) stay separate from the brand; KarmaBox Light uses a purer online green (`#1b7a31`) so it does not read as the logo green. `/kiosk?theme=karmabox-light` and `?theme=karmabox-dark` work too.
+Both KarmaBox themes are built on the logo green (`#00DA90`). Each keeps its brand colours in one group at the top of its block in `src/index.css` (`--brand-fill*` and `--brand*`); replace those values to re-skin a theme. On white the logo green is only 1.84:1, so in KarmaBox Light it fills primary buttons, toggles and the current step under dark text (`#032b1d`, 8.36:1), while lines, focus rings, icons and the main chart series use the darker same-hue `#0d9864` (≥ 3.18:1) and brand text `#076f48` (≥ 5.36:1). KarmaBox Dark is a black page with stepped green-grey layers (`#111312` cards, `#191c1a` raised, `#222624` hover) and the logo green as accent (≥ 8.34:1), with `#6bdfa6` for brand text. State colours stay apart from the brand: online is a leaf green (`#4a7810` / `#6fad2b`, hue ~132 against the logo's 160) drawn as a round dot with a halo and a label, while brand marks are bars, lines, fills and square bullets. `/kiosk?theme=karmabox-light` and `?theme=karmabox-dark` work too.
+
+The KarmaBox logo (sidebar, phone header, kiosk, Showcase, install prompt, share cards, favicon and app icons) is one SVG path traced from the brand file, kept in `src/components/ui/karmaboxLogoPaths.ts` and `assets/karmabox-logo.svg`. It keeps its own green on a green-black tile (`--logo-tile`) in every theme; below about 20 px (the favicon) a variant without the five small holes is used.
 
 ---
 
