@@ -423,6 +423,54 @@
   --shell-gradient: none;
 }
 
+/* KarmaBox sidebars: a panel of their own, set apart from the pages. The
+   tokens are re-pointed inside the sidebar only, so everything in it (search,
+   nav items, status dots, footer) follows. Light: deep logo green, which also
+   lets the logo-green nav highlight pass AA (8.97:1). Dark: a warm gold-brown
+   gradient with a gold hairline edge. */
+[data-theme="karmabox-light"] :is(.app-side, .side-strip) {
+  --side-bg: linear-gradient(180deg, #10281f 0%, #0e231b 45%, #0b1d16 100%);
+  --side-foot-bg: #0b1d16;
+  --side-border: #0b1d16;
+  --color-base: #0b1d16;
+  --color-surface: #122c22;
+  --color-surface-elevated: #163126;
+  --color-surface-hover: #173528;
+  --color-border: #21443a;
+  --color-border-strong: #2e5749;
+  --color-text: #dbe9e2;
+  --color-text-strong: #ffffff;
+  --color-muted-strong: #a9c2b6;
+  --color-muted: #9bb6a9;
+  --color-faint: #5f7d70;
+  --color-accent: #00da90;
+  --color-accent-soft: rgba(0, 218, 144, 0.16);
+  --color-accent-text: #00da90;
+  --color-success: #7cc23f;
+  --color-warning: #ff914d;
+  --color-danger: #ff6b6f;
+  --color-neutral-text: #9aa8a1;
+  --color-wordmark-accent: #00da90;
+  --rail-active-bg: rgba(0, 218, 144, 0.16);
+  --nav-active-text: #00da90;
+  --nav-hover-text: #00da90;
+  --toggle-track-off: #2e5749;
+  color: var(--color-text);
+}
+
+[data-theme="karmabox-dark"] :is(.app-side, .side-strip) {
+  --side-bg: linear-gradient(180deg, #221b0e 0%, #17130b 45%, #100d08 100%);
+  --side-foot-bg: #100d08;
+  --side-border: rgba(218, 185, 112, 0.3);
+  --color-surface: #1d180f;
+  --color-surface-elevated: #221c12;
+  --color-surface-hover: #2a2417;
+  --color-border: #3a3222;
+  --color-muted: #b9a26c;
+  --rail-active-bg: rgba(218, 185, 112, 0.16);
+  color: var(--color-text);
+}
+
 /* ─── KarmaBox logo ──────────────────────────────────────── */
 /* The logo keeps its own green on a deep green-black tile in every theme: it is
    the brand mark, not the accent. */

@@ -29,8 +29,8 @@ body {
   gap: 20px;
   padding: 18px 12px 14px;
   overflow-y: auto;
-  border-right: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 55%, var(--color-base));
+  border-right: 1px solid var(--side-border, var(--color-border));
+  background: var(--side-bg, color-mix(in srgb, var(--color-surface) 55%, var(--color-base)));
 }
 .app-main {
   min-width: 0;
@@ -194,7 +194,7 @@ body {
   flex-direction: column;
   gap: 10px;
   padding-block: 8px 14px;
-  background: color-mix(in srgb, var(--color-surface) 55%, var(--color-base));
+  background: var(--side-foot-bg, color-mix(in srgb, var(--color-surface) 55%, var(--color-base)));
 }
 /* Sections keep their natural height; the rail scrolls instead of squashing them. */
 .app-side > * {
@@ -966,8 +966,8 @@ body {
     justify-content: center;
     padding-top: 18px;
     height: 100vh;
-    border-right: 1px solid var(--color-border);
-    background: color-mix(in srgb, var(--color-surface) 55%, var(--color-base));
+    border-right: 1px solid var(--side-border, var(--color-border));
+    background: var(--side-bg, color-mix(in srgb, var(--color-surface) 55%, var(--color-base)));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
