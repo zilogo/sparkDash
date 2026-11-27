@@ -163,7 +163,7 @@ body {
   color: var(--color-text);
 }
 .rail-item.is-active {
-  background: var(--color-surface-hover);
+  background: var(--rail-active-bg, var(--color-surface-hover));
   color: var(--color-text-strong);
   box-shadow: inset 2px 0 0 var(--color-accent);
 }

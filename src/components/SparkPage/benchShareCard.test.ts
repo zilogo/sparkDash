@@ -445,15 +445,15 @@ describe("share card themes", () => {
     expect(fillColors("dark")).toContain("#f4b942");
   });
 
-  it("paints the KarmaBox cards: white page with the logo-green tile, black page with gold", () => {
+  it("paints the KarmaBox cards: white page and black page, the logo green on its tile in both", () => {
     const light = fillColors("karmabox-light");
     expect(light[0]).toBe("#ffffff");
-    expect(light).toContain("#00da90"); // logo tile
-    expect(light).toContain("#00745c"); // numbers in the darker green that reads on white
+    expect(light).toContain("#00da90"); // logo
+    expect(light).toContain("#076f48"); // numbers in the darker logo green that reads on white
     const dark = fillColors("karmabox-dark");
     expect(dark[0]).toBe("#000000");
-    expect(dark).toContain("#0b0b0a"); // panel
-    expect(dark).toContain("#d4af37"); // gold tile
+    expect(dark).toContain("#111312"); // panel, a clear step up from the page
+    expect(dark).toContain("#6bdfa6"); // numbers
     expect(dark).not.toContain("#f0b03a");
   });
 

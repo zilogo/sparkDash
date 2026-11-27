@@ -232,31 +232,31 @@
 }
 
 /* ─── KarmaBox themes ──────────────────────────────────── */
-/* Two brand themes next to the four neutral ones. Each starts with its brand
-   group: replace those values to re-skin the theme; everything below them
-   follows. Only these two themes set the optional --color-accent-fill*,
-   --color-wordmark-accent and --color-tier-mid tokens; the other themes fall
-   back to their accent, so they render exactly as before.
+/* Two brand themes next to the four neutral ones, built on the logo green
+   (#00DA90, OKLab hue 160). Each starts with its brand group: replace those
+   values to re-skin the theme; everything below follows. Only these two
+   themes set the optional --color-accent-fill*, --color-wordmark-accent,
+   --color-tier-mid, --rail-active-bg and --brand-dot-radius tokens; the other
+   themes fall back to their accent and render exactly as before.
 
-   KarmaBox Light: white page, the logo's green (#00DA90). That green is only
-   1.84:1 on white, so it is a fill colour (logo tile, primary buttons,
-   toggles) under dark text; lines, rings and icons use a deeper teal-green
-   (>= 3.9:1) and text a darker one (>= 4.9:1). The logo green shares its hue
-   with "online", so this theme's success green moves to a purer green.
+   The logo green is 1.84:1 on white, so it is a fill colour (primary buttons,
+   toggles, current step) under dark text. Lines, rings and icons use a darker
+   green of the same hue, text a darker one still.
 
-   KarmaBox Dark: black page, warm grey layers for cards and dividers, gold
-   accent. The gold is the most yellow one that still reads as gold (OKLab hue
-   ~91), as far as possible from the warning orange (~50). */
+   Brand versus state: "online" is a leaf green (hue ~132, not the logo's 160),
+   set apart from the brand by lightness too, and always drawn as a round dot
+   with a halo and a label. Brand marks are bars, lines, fills and square
+   bullets, never a round dot, and a mid quality grade takes the warning hue. */
 [data-theme="karmabox-light"] {
   /* Brand group: logo green */
   --brand-fill: #00da90;
-  --brand-fill-hover: #00c682;
-  --brand-fill-active: #00b175;
+  --brand-fill-hover: #00ca85;
+  --brand-fill-active: #00bb7b;
   --on-brand-fill: #032b1d;
-  --brand: #00866a;
-  --brand-hover: #00745c;
-  --brand-soft: rgba(0, 218, 144, 0.16);
-  --brand-text: #00745c;
+  --brand: #0d9864;
+  --brand-hover: #076f48;
+  --brand-soft: rgba(0, 218, 144, 0.14);
+  --brand-text: #076f48;
 
   --color-accent-fill: var(--brand-fill);
   --color-accent-fill-hover: var(--brand-fill-hover);
@@ -267,15 +267,16 @@
   --color-accent-text: var(--brand-text);
   --color-on-accent: var(--on-brand-fill);
   --color-wordmark-accent: var(--brand-text);
-  /* A mid quality grade is a judgement, not decoration: never brand green next to "good" green. */
   --color-tier-mid: var(--color-warning);
+  --rail-active-bg: var(--brand-soft);
+  --brand-dot-radius: 2px;
 
   --color-base: #ffffff;
   --color-surface: #ffffff;
   --color-surface-elevated: #f5f7f6;
   --color-surface-hover: #ebefed;
-  --color-border: #e2e7e4;
-  --color-border-strong: #c9d1cc;
+  --color-border: #e0e6e3;
+  --color-border-strong: #c6cfca;
   --color-text: #101613;
   --color-text-strong: #000000;
   --color-muted: #57625c;
@@ -283,7 +284,7 @@
   --color-faint: #8b948f;
   --color-danger: #cf3038;
   --color-warning: #c85a10;
-  --color-success: #1b7a31;
+  --color-success: #4a7810;
   --color-info: #2a6fdb;
   --color-violet: #7a4fd8;
   --color-grid: rgba(16, 22, 19, 0.06);
@@ -295,7 +296,7 @@
   --toggle-track-on: var(--brand-fill);
   --toggle-dot: #ffffff;
 
-  --shadow-card: 0 1px 2px rgba(16, 30, 24, 0.05), 0 0 0 1px var(--color-border);
+  --shadow-card: 0 1px 2px rgba(16, 30, 24, 0.06), 0 0 0 1px var(--color-border);
   --shadow-card-hover: 0 6px 20px rgba(16, 30, 24, 0.1), 0 0 0 1px var(--color-border-strong);
   --shadow-shell: 0 24px 60px rgba(16, 30, 24, 0.16);
 
@@ -320,46 +321,55 @@
 }
 
 [data-theme="karmabox-dark"] {
-  /* Brand group: black and gold */
-  --brand: #d4af37;
-  --brand-hover: #e2c25a;
-  --brand-active: #b8962c;
-  --brand-soft: rgba(212, 175, 55, 0.15);
-  --brand-text: #e0bf5c;
-  --on-brand: #1a1405;
+  /* Brand group: logo green on black. The "black and gold" variant replaces
+     exactly these values once the gold is defined; nothing else changes. */
+  --brand-fill: #00da90;
+  --brand-fill-hover: #42e8a1;
+  --brand-fill-active: #00bf7e;
+  --on-brand-fill: #032b1d;
+  --brand: #00da90;
+  --brand-hover: #42e8a1;
+  --brand-soft: rgba(0, 218, 144, 0.14);
+  --brand-text: #6bdfa6;
 
-  --color-accent-fill-active: var(--brand-active);
+  --color-accent-fill: var(--brand-fill);
+  --color-accent-fill-hover: var(--brand-fill-hover);
+  --color-accent-fill-active: var(--brand-fill-active);
   --color-accent: var(--brand);
   --color-accent-hover: var(--brand-hover);
   --color-accent-soft: var(--brand-soft);
   --color-accent-text: var(--brand-text);
-  --color-on-accent: var(--on-brand);
+  --color-on-accent: var(--on-brand-fill);
   --color-wordmark-accent: var(--brand-text);
+  --color-tier-mid: var(--color-warning);
+  --rail-active-bg: rgba(0, 218, 144, 0.1);
+  --brand-dot-radius: 2px;
 
+  /* Black page; each layer a clear step up so cards never melt into it. */
   --color-base: #000000;
-  --color-surface: #0b0b0a;
-  --color-surface-elevated: #131210;
-  --color-surface-hover: #1b1a17;
-  --color-border: #24221e;
-  --color-border-strong: #37342e;
-  --color-text: #ece9e2;
+  --color-surface: #111312;
+  --color-surface-elevated: #191c1a;
+  --color-surface-hover: #222624;
+  --color-border: #2c302e;
+  --color-border-strong: #424744;
+  --color-text: #e8ece9;
   --color-text-strong: #ffffff;
-  --color-muted: #8f8a80;
-  --color-muted-strong: #b8b3a8;
-  --color-faint: #5e5a52;
+  --color-muted: #939a94;
+  --color-muted-strong: #bcc2bd;
+  --color-faint: #5f6662;
   --color-danger: #ff5d62;
   --color-warning: #ff914d;
-  --color-success: #3fd08f;
+  --color-success: #6fad2b;
   --color-info: #6ea8ff;
   --color-violet: #b690ff;
-  --color-grid: rgba(255, 255, 255, 0.045);
+  --color-grid: rgba(255, 255, 255, 0.05);
   --color-mem-engine: #3fd0e4;
   --color-mem-system: #8f6ff0;
   --color-mem-other: #9aa3af;
 
-  --toggle-track-off: #2c2a25;
-  --toggle-track-on: var(--brand);
-  --toggle-dot: #ece9e2;
+  --toggle-track-off: #2c302e;
+  --toggle-track-on: var(--brand-fill);
+  --toggle-dot: #e8ece9;
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--color-border);
   --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--color-border-strong);
@@ -369,10 +379,10 @@
   --color-card-glass: var(--color-surface);
   --color-overlay: rgba(0, 0, 0, 0.7);
   --color-term: #000000;
-  --term-text: #d6d1c7;
-  --term-mid: #b3ada2;
-  --term-dim: #8f8a80;
-  --term-strong: #f4f1ea;
+  --term-text: #d3d9d5;
+  --term-mid: #b0b7b2;
+  --term-dim: #939a94;
+  --term-strong: #f1f4f2;
   --term-line: rgba(255, 255, 255, 0.07);
   --term-ctl: rgba(255, 255, 255, 0.14);
   --term-ctl-hover: rgba(255, 255, 255, 0.3);

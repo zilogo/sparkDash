@@ -620,22 +620,19 @@
   background: #000000;
   color: #e9ecf0;
 }
-/* KarmaBox swatches: the dot shows the theme's brand colour (logo green / gold). */
+/* KarmaBox swatches: the dot shows the logo green. */
 .sw--karmabox-light {
   background: #ffffff;
   color: #101613;
 }
-.sw--karmabox-light .sw__dot {
+.sw--karmabox-light .sw__dot,
+.sw--karmabox-dark .sw__dot {
   background: #00da90;
   opacity: 1;
 }
 .sw--karmabox-dark {
   background: #000000;
-  color: #ece9e2;
-}
-.sw--karmabox-dark .sw__dot {
-  background: #d4af37;
-  opacity: 1;
+  color: #e8ece9;
 }
 .sw.is-on {
   border-color: var(--color-accent);
