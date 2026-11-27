@@ -41,7 +41,7 @@
   background: var(--color-warning);
 }
 .ac .ac-live--off .ac-live__dot {
-  background: var(--color-faint);
+  background: var(--color-neutral-text, var(--color-faint));
 }
 .ac .ac-toast {
   min-width: 0;

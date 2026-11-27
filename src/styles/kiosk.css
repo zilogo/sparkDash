@@ -409,7 +409,7 @@
 }
 .kiosk-card__offline small {
   max-width: 90%;
-  color: var(--color-muted);
+  color: var(--color-neutral-text, var(--color-muted));
 }
 
 /* ── Traces ── */

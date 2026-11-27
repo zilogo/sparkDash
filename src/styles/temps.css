@@ -68,7 +68,7 @@
   color: var(--color-muted);
 }
 .tp .tp-card__now.is-offline {
-  color: var(--color-faint);
+  color: var(--color-neutral-text, var(--color-faint));
 }
 .tp .tp-plot {
   display: block;

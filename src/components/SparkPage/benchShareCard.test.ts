@@ -452,8 +452,9 @@ describe("share card themes", () => {
     expect(light).toContain("#0d9864"); // bars in the darker logo green
     const dark = fillColors("karmabox-dark");
     expect(dark[0]).toBe("#000000");
-    expect(dark).toContain("#111312"); // panel, a clear step up from the page
-    expect(dark).toContain("#dab970"); // gold numbers and bars
+    expect(dark).toContain("#110f0b"); // warm black panel, a clear step up from the page
+    expect(dark).toContain("#dab970"); // gold bars
+    expect(dark).toContain("#e7ce98"); // gold text
     expect(dark).not.toContain("#f0b03a");
   });
 

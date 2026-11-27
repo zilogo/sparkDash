@@ -332,9 +332,12 @@
 }
 
 [data-theme="karmabox-dark"] {
-  /* Brand group: black and gold. Gold carries text emphasis and every brand
-     element (buttons, focus rings, main chart series, toggles); the logo keeps
-     its own green (--logo-color). Tune the gold here: everything follows. */
+  /* Brand group: black and gold. Gold is the main colour: text, headings,
+     icons, borders, dividers, the main chart series and every brand element;
+     white is the accent for emphasis (key numbers, the current nav item,
+     links, badges). The logo keeps its own green (--logo-color), and states
+     keep their own colours, with offline in a neutral grey. Tune the gold
+     here: the text ramp below is the same hue (OKLCH 86). */
   --brand-gold: #dab970;
   --brand-gold-hover: #eace90;
   --brand-gold-active: #c7a65d;
@@ -348,7 +351,7 @@
   --brand: var(--brand-gold);
   --brand-hover: var(--brand-gold-hover);
   --brand-soft: var(--brand-gold-soft);
-  --brand-text: var(--brand-gold);
+  --brand-text: #ffffff;
 
   --color-accent-fill: var(--brand-fill);
   --color-accent-fill-hover: var(--brand-fill-hover);
@@ -360,40 +363,41 @@
   --color-on-accent: var(--on-brand-fill);
   --color-wordmark-accent: var(--brand-text);
   --color-tier-mid: var(--color-warning);
-  --rail-active-bg: rgba(218, 185, 112, 0.1);
-  --color-emphasis: var(--brand-text);
-  --nav-active-text: var(--brand-text);
-  --nav-hover-text: var(--brand-text);
+  --rail-active-bg: rgba(218, 185, 112, 0.12);
+  --color-emphasis: #ffffff;
+  --nav-active-text: #ffffff;
+  --nav-hover-text: #ffffff;
+  --color-neutral-text: #8c9196;
   --nav-active-weight: 600;
   /* Gold and the warning orange are both warm: warning dots also turn into triangles. */
   --status-warn-shape: polygon(50% 0, 100% 100%, 0 100%);
   --brand-dot-radius: 2px;
 
-  /* Black page; each layer a clear step up so cards never melt into it. */
+  /* Black page, warm black layers; each a clear step up so cards never melt into it. */
   --color-base: #000000;
-  --color-surface: #111312;
-  --color-surface-elevated: #191c1a;
-  --color-surface-hover: #222624;
-  --color-border: #2c302e;
-  --color-border-strong: #424744;
-  --color-text: #e8ece9;
-  --color-text-strong: #ffffff;
-  --color-muted: #939a94;
-  --color-muted-strong: #bcc2bd;
-  --color-faint: #5f6662;
+  --color-surface: #110f0b;
+  --color-surface-elevated: #1a1711;
+  --color-surface-hover: #242018;
+  --color-border: #332d1f;
+  --color-border-strong: #51462e;
+  --color-text: #e7ce98;
+  --color-text-strong: #f6e3b8;
+  --color-muted: #ae955d;
+  --color-muted-strong: #c4af82;
+  --color-faint: #6d6249;
   --color-danger: #ff5d62;
   --color-warning: #ff914d;
   --color-success: #6fad2b;
   --color-info: #6ea8ff;
   --color-violet: #b690ff;
-  --color-grid: rgba(255, 255, 255, 0.05);
-  --color-mem-engine: #3fd0e4;
+  --color-grid: rgba(218, 185, 112, 0.08);
+  --color-mem-engine: var(--brand-gold);
   --color-mem-system: #8f6ff0;
-  --color-mem-other: #9aa3af;
+  --color-mem-other: #8c9196;
 
-  --toggle-track-off: #2c302e;
+  --toggle-track-off: #332d1f;
   --toggle-track-on: var(--brand-fill);
-  --toggle-dot: #e8ece9;
+  --toggle-dot: #f6e3b8;
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--color-border);
   --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--color-border-strong);
@@ -403,14 +407,14 @@
   --color-card-glass: var(--color-surface);
   --color-overlay: rgba(0, 0, 0, 0.7);
   --color-term: #000000;
-  --term-text: #d3d9d5;
-  --term-mid: #b0b7b2;
-  --term-dim: #939a94;
-  --term-strong: #f1f4f2;
-  --term-line: rgba(255, 255, 255, 0.07);
-  --term-ctl: rgba(255, 255, 255, 0.14);
-  --term-ctl-hover: rgba(255, 255, 255, 0.3);
-  --term-track: rgba(255, 255, 255, 0.08);
+  --term-text: #e7ce98;
+  --term-mid: #c4af82;
+  --term-dim: #ae955d;
+  --term-strong: #ffffff;
+  --term-line: rgba(218, 185, 112, 0.1);
+  --term-ctl: rgba(218, 185, 112, 0.2);
+  --term-ctl-hover: rgba(218, 185, 112, 0.4);
+  --term-track: rgba(218, 185, 112, 0.1);
   --term-info: #7fb4ff;
   --term-accent: var(--brand-text);
   --term-danger: #ff7a7e;

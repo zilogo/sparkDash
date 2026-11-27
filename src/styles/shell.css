@@ -243,7 +243,7 @@ body {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-success) 16%, transparent);
 }
 .sdot--off {
-  background: var(--color-muted);
+  background: var(--color-neutral-text, var(--color-muted));
   box-shadow: none;
   opacity: 0.6;
 }
@@ -672,7 +672,7 @@ body {
   font-weight: 500;
   white-space: nowrap;
   background: var(--color-surface-hover);
-  color: var(--color-muted-strong);
+  color: var(--color-neutral-text, var(--color-muted-strong));
 }
 .tag--good {
   background: color-mix(in srgb, var(--color-success) 14%, transparent);

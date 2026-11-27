@@ -103,7 +103,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 999px;
-  background: var(--color-faint);
+  background: var(--color-neutral-text, var(--color-faint));
 }
 
 .is-generating .occupancy-dot { background: var(--color-success); }
