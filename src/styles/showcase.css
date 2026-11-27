@@ -34,6 +34,7 @@
   border-radius: 8px;
   background: var(--logo-tile);
   color: var(--logo-color);
+  box-shadow: inset 0 0 0 1px var(--logo-tile-ring);
   flex-shrink: 0;
 }
 .showcase-brand__mark svg {

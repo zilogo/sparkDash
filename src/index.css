@@ -401,6 +401,7 @@
 :root {
   --logo-color: #00da90;
   --logo-tile: #0c1f18;
+  --logo-tile-ring: rgba(0, 218, 144, 0.22);
 }
 
 /* ─── Density tokens (layout spacing) ───────────────────── */

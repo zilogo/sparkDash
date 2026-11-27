@@ -97,6 +97,8 @@ body {
   border-radius: 9px;
   background: var(--logo-tile);
   color: var(--logo-color);
+  /* A hairline in the logo green keeps the tile's edge visible on black pages. */
+  box-shadow: inset 0 0 0 1px var(--logo-tile-ring);
 }
 .brand__mark svg {
   width: 82%;
