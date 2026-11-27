@@ -16,7 +16,7 @@ import type {
   SparkConfig,
 } from "../../api/types";
 import { isLlmMonitoringEnabled } from "../../api/sparkRole";
-import { BoltIcon } from "../ui/icons";
+import { KarmaBoxLogo } from "../ui/KarmaBoxLogo";
 import { ThemeSwitch } from "../ThemeSwitch";
 import { TerminalCard } from "./TerminalCard";
 import { TrendLine } from "../ui/TrendLine";
@@ -801,7 +801,9 @@ export function ShowcasePage({ sparkId, embedded = false }: ShowcasePageProps) {
         <div className="showcase-config-peek">
           <div className="showcase-config__title">
             <a href="/" className="logo-pill showcase-brand" title="sparkDash home">
-              <BoltIcon className="showcase-brand__bolt" />
+              <span className="showcase-brand__mark">
+                <KarmaBoxLogo />
+              </span>
               <span>
                 spark<span className="logo-pill-dash">Dash</span>
               </span>
@@ -853,7 +855,9 @@ export function ShowcasePage({ sparkId, embedded = false }: ShowcasePageProps) {
         <div className="showcase-config__bar">
           <div className="showcase-config__title">
             <a href="/" className="logo-pill showcase-brand" title="sparkDash home">
-              <BoltIcon className="showcase-brand__bolt" />
+              <span className="showcase-brand__mark">
+                <KarmaBoxLogo />
+              </span>
               <span>
                 spark<span className="logo-pill-dash">Dash</span>
               </span>

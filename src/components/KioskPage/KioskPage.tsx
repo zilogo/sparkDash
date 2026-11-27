@@ -14,7 +14,7 @@ import { formatTokensCompact } from "../../shared/tokenFormat";
 import { activeTimeZone, setConfiguredTimeZone } from "../../shared/timeZone";
 import { vramContextFor, type VramBreakdownContext } from "../../shared/vramBreakdown";
 import { computeFleetTotals } from "../OverviewPage/fleetStats";
-import { BoltIcon } from "../ui/icons";
+import { KarmaBoxLogo } from "../ui/KarmaBoxLogo";
 import { kioskCard, kioskColumns, kioskFleetStats, parseKioskOptions, smoothPath, type KioskTraces } from "./kioskModel";
 import { useKioskTraces } from "./useKioskTraces";
 
@@ -388,7 +388,7 @@ export function KioskPage() {
       <header className="kiosk-head">
         <a href="/" className="kiosk-brand" title="Back to the dashboard (Esc)">
           <span className="brand__mark">
-            <BoltIcon className="h-[17px] w-[17px]" />
+            <KarmaBoxLogo />
           </span>
           <span>
             Karmabox<span className="brand__dash">Dash</span>

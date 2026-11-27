@@ -43,6 +43,7 @@ import {
   ExpandIcon,
   GlobeIcon,
 } from "./components/ui/icons";
+import { KarmaBoxLogo } from "./components/ui/KarmaBoxLogo";
 import { ConnectionBanner } from "./components/ui/ConnectionBanner";
 import { ErrorBanner } from "./components/ui/ErrorBanner";
 import {
@@ -569,7 +570,7 @@ function DashboardApp() {
               }}
             >
               <span className="brand__mark">
-                <BoltIcon className="h-[17px] w-[17px]" />
+                <KarmaBoxLogo />
               </span>
               <span>
                 Karmabox<span className="brand__dash">Dash</span>

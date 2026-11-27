@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { BoltIcon } from "../ui/icons";
+import { KarmaBoxLogo } from "../ui/KarmaBoxLogo";
 
 /**
  * In-app PWA install prompt.
@@ -144,7 +144,9 @@ export function InstallPrompt() {
         color: "var(--color-text)",
       }}
     >
-      <BoltIcon className="h-5 w-5 shrink-0" />
+      <span className="brand__mark shrink-0">
+        <KarmaBoxLogo />
+      </span>
       {kind === "native" ? (
         <>
           <div className="min-w-0 flex-1 text-sm leading-tight">

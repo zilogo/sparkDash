@@ -26,14 +26,19 @@
   color: var(--color-text-strong);
   text-decoration: none;
 }
-.showcase-brand__bolt {
+.showcase-brand__mark {
+  display: grid;
+  place-items: center;
   width: 1.7rem;
   height: 1.7rem;
-  padding: 0.35rem;
   border-radius: 8px;
-  background: var(--color-accent-fill, var(--color-accent));
-  color: var(--color-on-accent);
+  background: var(--logo-tile);
+  color: var(--logo-color);
   flex-shrink: 0;
+}
+.showcase-brand__mark svg {
+  width: 82%;
+  height: 82%;
 }
 .logo-pill-dash {
   color: var(--color-accent-text);

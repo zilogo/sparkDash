@@ -95,8 +95,12 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: var(--color-accent-fill, var(--color-accent));
-  color: var(--color-on-accent);
+  background: var(--logo-tile);
+  color: var(--logo-color);
+}
+.brand__mark svg {
+  width: 82%;
+  height: 82%;
 }
 /* Theme button glyph while a KarmaBox theme is on. */
 .theme-icon--brand {

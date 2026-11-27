@@ -385,6 +385,14 @@
   --shell-gradient: none;
 }
 
+/* ─── KarmaBox logo ──────────────────────────────────────── */
+/* The logo keeps its own green on a deep green-black tile in every theme: it is
+   the brand mark, not the accent. */
+:root {
+  --logo-color: #00da90;
+  --logo-tile: #0c1f18;
+}
+
 /* ─── Density tokens (layout spacing) ───────────────────── */
 /* Compact is the default (matches server settings DEFAULTS.density).
    Comfortable is the roomier override. Both density attribute blocks sit

@@ -21,6 +21,7 @@ import type { AuthMode, SparkSnapshot } from "../../api/types";
 import { isWorkerSpark } from "../../api/sparkRole";
 import { ACTIVITY_ID, COST_ID, ENERGY_ID, KIOSK_ID, OVERVIEW_ID, SHOWCASE_ID, SITE_GATEWAY_ID, TEMPS_ID, TOKENS_ID, benchId, idToPath, siteGatewayIdOf } from "../../constants";
 import { BENCH_TYPES } from "../bench/benchCatalog";
+import { KarmaBoxLogo } from "../ui/KarmaBoxLogo";
 import { BoltIcon, ChevronDownIcon, CoinsIcon, ExpandIcon, GearIcon, GithubIcon, GlobeIcon, GridIcon, ListIcon, PanelLeftIcon, PlusIcon, SearchIcon, TerminalIcon, ThermometerIcon, TokensIcon } from "../ui/icons";
 import { OpenAccessChip } from "../OpenAccessChip";
 import { ThemeSwitch } from "../ThemeSwitch";
@@ -272,7 +273,7 @@ export function AppSidebar({
           }}
         >
           <span className="brand__mark">
-            <BoltIcon className="h-[17px] w-[17px]" />
+            <KarmaBoxLogo />
           </span>
           <span>
             Karmabox<span className="brand__dash">Dash</span>
