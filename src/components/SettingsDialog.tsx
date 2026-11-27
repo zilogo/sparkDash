@@ -85,7 +85,7 @@ const THEME_CHOICES: Array<{ id: ThemeId; bg: string; fg: string; accent: string
   { id: "dark", bg: "#12151a", fg: "#e9ecf0", accent: "#f0b03a" },
   { id: "oled", bg: "#000000", fg: "#e9ecf0", accent: "#f0b03a" },
   { id: "karmabox-light", bg: "#ffffff", fg: "#101613", accent: "#00da90" },
-  { id: "karmabox-dark", bg: "#000000", fg: "#e8ece9", accent: "#00da90" },
+  { id: "karmabox-dark", bg: "#000000", fg: "#e8ece9", accent: "#dab970" },
 ];
 
 function readTheme(): ThemeId {

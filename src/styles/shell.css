@@ -162,11 +162,12 @@ body {
 }
 .rail-item:hover {
   background: var(--color-surface-hover);
-  color: var(--color-text);
+  color: var(--nav-hover-text, var(--color-text));
 }
 .rail-item.is-active {
   background: var(--rail-active-bg, var(--color-surface-hover));
-  color: var(--color-text-strong);
+  color: var(--nav-active-text, var(--color-text-strong));
+  font-weight: var(--nav-active-weight, 500);
   box-shadow: inset 2px 0 0 var(--color-accent);
 }
 .rail-item__name {
@@ -249,6 +250,7 @@ body {
 .sdot--warn {
   background: var(--color-warning);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-warning) 16%, transparent);
+  clip-path: var(--status-warn-shape, none);
 }
 .sdot--bad {
   background: var(--color-danger);
@@ -645,7 +647,7 @@ body {
   font-weight: 600;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--color-text-strong);
+  color: var(--color-emphasis, var(--color-text-strong));
 }
 .big-num small {
   margin-left: 4px;
@@ -769,7 +771,7 @@ body {
 .seg > button[aria-pressed="true"],
 .seg > button[aria-selected="true"] {
   background: var(--color-surface-hover);
-  color: var(--color-text-strong);
+  color: var(--nav-active-text, var(--color-text-strong));
   box-shadow: 0 0 0 1px var(--color-border-strong);
 }
 
@@ -1022,7 +1024,7 @@ body {
 }
 .rail-credit__links a:hover {
   background: var(--color-surface-hover);
-  color: var(--color-text-strong);
+  color: var(--nav-hover-text, var(--color-text-strong));
 }
 
 .bench-runon__tag {

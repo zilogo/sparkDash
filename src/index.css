@@ -232,21 +232,24 @@
 }
 
 /* ─── KarmaBox themes ──────────────────────────────────── */
-/* Two brand themes next to the four neutral ones, built on the logo green
-   (#00DA90, OKLab hue 160). Each starts with its brand group: replace those
+/* Two brand themes next to the four neutral ones: KarmaBox Light on the logo
+   green (#00DA90, OKLab hue 160), KarmaBox Dark in black and gold. Each starts with its brand group: replace those
    values to re-skin the theme; everything below follows. Only these two
    themes set the optional --color-accent-fill*, --color-wordmark-accent,
    --color-tier-mid, --rail-active-bg and --brand-dot-radius tokens; the other
    themes fall back to their accent and render exactly as before.
 
-   The logo green is 1.84:1 on white, so it is a fill colour (primary buttons,
-   toggles, current step) under dark text. Lines, rings and icons use a darker
-   green of the same hue, text a darker one still.
+   Light: the logo green fills primary buttons, toggles and the current step
+   under dark text, and colours highlighted nav text and emphasis in content
+   (key numbers, links, badges) as asked, although it is only 1.84:1 on white.
+   Lines and focus rings, which must reach 3:1, use a darker green of the same
+   hue. Dark: gold for text emphasis and brand elements, green for the logo.
 
    Brand versus state: "online" is a leaf green (hue ~132, not the logo's 160),
    set apart from the brand by lightness too, and always drawn as a round dot
    with a halo and a label. Brand marks are bars, lines, fills and square
-   bullets, never a round dot, and a mid quality grade takes the warning hue. */
+   bullets, never a round dot, warning dots are triangles, and a mid quality
+   grade takes the warning hue. */
 [data-theme="karmabox-light"] {
   /* Brand group: logo green */
   --brand-fill: #00da90;
@@ -256,7 +259,10 @@
   --brand: #0d9864;
   --brand-hover: #076f48;
   --brand-soft: rgba(0, 218, 144, 0.14);
-  --brand-text: #076f48;
+  /* Highlighted nav text and emphasis in content use the logo green itself, as
+     asked; it is 1.84:1 on white, so those places get bold weight, large size,
+     a light-green tint or a side bar where they can. */
+  --brand-text: #00da90;
 
   --color-accent-fill: var(--brand-fill);
   --color-accent-fill-hover: var(--brand-fill-hover);
@@ -268,7 +274,12 @@
   --color-on-accent: var(--on-brand-fill);
   --color-wordmark-accent: var(--brand-text);
   --color-tier-mid: var(--color-warning);
-  --rail-active-bg: var(--brand-soft);
+  --rail-active-bg: rgba(0, 218, 144, 0.1);
+  --color-emphasis: var(--brand-text);
+  --nav-active-text: var(--brand-text);
+  --nav-hover-text: var(--brand-text);
+  --nav-active-weight: 600;
+  --status-warn-shape: polygon(50% 0, 100% 100%, 0 100%);
   --brand-dot-radius: 2px;
 
   --color-base: #ffffff;
@@ -321,16 +332,23 @@
 }
 
 [data-theme="karmabox-dark"] {
-  /* Brand group: logo green on black. The "black and gold" variant replaces
-     exactly these values once the gold is defined; nothing else changes. */
-  --brand-fill: #00da90;
-  --brand-fill-hover: #42e8a1;
-  --brand-fill-active: #00bf7e;
-  --on-brand-fill: #032b1d;
-  --brand: #00da90;
-  --brand-hover: #42e8a1;
-  --brand-soft: rgba(0, 218, 144, 0.14);
-  --brand-text: #6bdfa6;
+  /* Brand group: black and gold. Gold carries text emphasis and every brand
+     element (buttons, focus rings, main chart series, toggles); the logo keeps
+     its own green (--logo-color). Tune the gold here: everything follows. */
+  --brand-gold: #dab970;
+  --brand-gold-hover: #eace90;
+  --brand-gold-active: #c7a65d;
+  --brand-gold-soft: rgba(218, 185, 112, 0.14);
+  --on-brand-gold: #22190a;
+
+  --brand-fill: var(--brand-gold);
+  --brand-fill-hover: var(--brand-gold-hover);
+  --brand-fill-active: var(--brand-gold-active);
+  --on-brand-fill: var(--on-brand-gold);
+  --brand: var(--brand-gold);
+  --brand-hover: var(--brand-gold-hover);
+  --brand-soft: var(--brand-gold-soft);
+  --brand-text: var(--brand-gold);
 
   --color-accent-fill: var(--brand-fill);
   --color-accent-fill-hover: var(--brand-fill-hover);
@@ -342,7 +360,13 @@
   --color-on-accent: var(--on-brand-fill);
   --color-wordmark-accent: var(--brand-text);
   --color-tier-mid: var(--color-warning);
-  --rail-active-bg: rgba(0, 218, 144, 0.1);
+  --rail-active-bg: rgba(218, 185, 112, 0.1);
+  --color-emphasis: var(--brand-text);
+  --nav-active-text: var(--brand-text);
+  --nav-hover-text: var(--brand-text);
+  --nav-active-weight: 600;
+  /* Gold and the warning orange are both warm: warning dots also turn into triangles. */
+  --status-warn-shape: polygon(50% 0, 100% 100%, 0 100%);
   --brand-dot-radius: 2px;
 
   /* Black page; each layer a clear step up so cards never melt into it. */

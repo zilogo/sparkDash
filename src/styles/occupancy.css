@@ -107,7 +107,7 @@
 }
 
 .is-generating .occupancy-dot { background: var(--color-success); }
-.is-stalled .occupancy-dot { background: var(--color-warning); }
+.is-stalled .occupancy-dot { background: var(--color-warning); clip-path: var(--status-warn-shape, none); }
 .is-recent .occupancy-dot { background: var(--color-accent); }
 .is-warm .occupancy-dot { background: var(--color-info); }
 

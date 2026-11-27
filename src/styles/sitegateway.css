@@ -131,7 +131,7 @@
 .sg-kpi__value {
   font-size: 15px;
   font-weight: 600;
-  color: var(--color-text-strong);
+  color: var(--color-emphasis, var(--color-text-strong));
 }
 .sg-chips {
   display: flex;
@@ -267,6 +267,7 @@
 }
 .sg-row__dot--warn {
   background: var(--color-warning);
+  clip-path: var(--status-warn-shape, none);
 }
 .sg-row__dot--bad {
   background: var(--color-danger);

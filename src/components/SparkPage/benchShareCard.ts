@@ -746,7 +746,7 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     warning: "#c85a10",
     danger: "#cf3038",
   },
-  // KarmaBox Light: white page; bars in the darker logo green, numbers darker still.
+  // KarmaBox Light: white page; bars in the darker logo green, numbers in the logo green.
   "karmabox-light": {
     bg: "#ffffff",
     panel: "#ffffff",
@@ -757,13 +757,13 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     textStrong: "#000000",
     muted: "#57625c",
     accent: "#0d9864",
-    accentText: "#076f48",
+    accentText: "#00da90",
     tierMid: "#c85a10",
     success: "#4a7810",
     warning: "#c85a10",
     danger: "#cf3038",
   },
-  // KarmaBox Dark: black page, stepped green-grey panels, logo green.
+  // KarmaBox Dark: black page, stepped green-grey panels, gold.
   "karmabox-dark": {
     bg: "#000000",
     panel: "#111312",
@@ -773,8 +773,8 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     text: "#e8ece9",
     textStrong: "#ffffff",
     muted: "#939a94",
-    accent: "#00da90",
-    accentText: "#6bdfa6",
+    accent: "#dab970",
+    accentText: "#dab970",
     tierMid: "#ff914d",
     success: "#6fad2b",
     warning: "#ff914d",
