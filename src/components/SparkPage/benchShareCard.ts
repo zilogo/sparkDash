@@ -18,6 +18,7 @@ import type { DecodeBenchJob, PrefillBenchJob, QualityBenchJob, ToolEvalRun } fr
 import { compareToolResults, configCaveats, type Delta as CompareDelta } from "../bench/tooleval/compare";
 import { scoreTier } from "../bench/tooleval/format";
 import { CATEGORY_NAMES, type NormToolResult } from "../bench/tooleval/normalize";
+import { KARMABOX_LOGO_GREEN, KARMABOX_LOGO_TILE, KARMABOX_LOGO_VIEWBOX, karmaboxLogoPolygons } from "../ui/karmaboxLogoPaths";
 
 /** Fixed width; height grows with the number of result rows. */
 export const SHARE_CARD_WIDTH = 1200;
@@ -666,20 +667,9 @@ export type ShareCardContext = Pick<
   | "textBaseline"
 >;
 
-/**
- * Brand mark, as the vertices of `assets/bolt.svg` (that file is the source of
- * truth; the unit test fails if its path stops matching these points). The card
- * draws the polygon rather than loading the SVG, so the paint stays synchronous
- * and cannot fail on a fetch.
- */
-export const BOLT_POINTS: ReadonlyArray<readonly [number, number]> = [
-  [13, 2],
-  [3, 14],
-  [12, 14],
-  [11, 22],
-  [21, 10],
-  [12, 10],
-];
+/** The KarmaBox logo as polygons, scaled to a unit box once; the card paints them synchronously. */
+const LOGO_POLYGONS = karmaboxLogoPolygons();
+const [, , LOGO_W, LOGO_H] = KARMABOX_LOGO_VIEWBOX.split(" ").map(Number);
 
 export type ShareCardTheme = "dark" | "light" | "white" | "karmabox-light" | "karmabox-dark";
 
@@ -698,10 +688,6 @@ interface Palette {
   accent: string;
   /** Brand colour for text; darker on the light card so it stays readable. */
   accentText: string;
-  /** Text / icon colour on an accent fill. */
-  onAccent: string;
-  /** Large brand fills (the logo tile) when they differ from `accent`, e.g. the KarmaBox logo green. */
-  accentFill?: string;
   /** Middle score band when it must not be the accent (default: `accent` / `accentText`). */
   tierMid?: string;
   success: string;
@@ -725,7 +711,6 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     muted: "#8a919c",
     accent: "#f0b03a",
     accentText: "#f4b942",
-    onAccent: "#1c1404",
     success: "#3fd08f",
     warning: "#ff914d",
     danger: "#ff5d62",
@@ -741,7 +726,6 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     muted: "#5a6370",
     accent: "#e8a21c",
     accentText: "#8c5a00",
-    onAccent: "#1c1404",
     success: "#12915f",
     warning: "#c85a10",
     danger: "#cf3038",
@@ -758,7 +742,6 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     muted: "#5c6470",
     accent: "#e8a21c",
     accentText: "#8c5a00",
-    onAccent: "#1c1404",
     success: "#12915f",
     warning: "#c85a10",
     danger: "#cf3038",
@@ -775,8 +758,6 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     muted: "#57625c",
     accent: "#00866a",
     accentText: "#00745c",
-    onAccent: "#032b1d",
-    accentFill: "#00da90",
     tierMid: "#c85a10",
     success: "#1b7a31",
     warning: "#c85a10",
@@ -794,7 +775,6 @@ const PALETTES: Record<ShareCardTheme, Palette> = {
     muted: "#8f8a80",
     accent: "#d4af37",
     accentText: "#e0bf5c",
-    onAccent: "#1a1405",
     success: "#3fd08f",
     warning: "#ff914d",
     danger: "#ff5d62",
@@ -919,27 +899,26 @@ export function shareCardBarFractions(rows: readonly ShareCardRow[]): number[] |
   return values.map((v) => v / max);
 }
 
-/** The brand tile: accent rounded square with the bolt outlined inside, like the sidebar logo. */
-function drawLogo(ctx: ShareCardContext, P: Palette, x: number, y: number, size: number): void {
+/** The brand tile, like the sidebar's: the logo in its own green on the green-black tile, in every card theme. */
+function drawLogo(ctx: ShareCardContext, x: number, y: number, size: number): void {
   ctx.save();
-  ctx.fillStyle = P.accentFill ?? P.accent;
+  ctx.fillStyle = KARMABOX_LOGO_TILE;
   ctx.beginPath();
   ctx.roundRect(x, y, size, size, size * 0.3);
   ctx.fill();
-  const inner = size * 0.6;
-  const ox = x + (size - inner) / 2;
-  const oy = y + (size - inner) / 2;
+  const scale = (size * 0.82) / Math.max(LOGO_W, LOGO_H);
+  const ox = x + (size - LOGO_W * scale) / 2;
+  const oy = y + (size - LOGO_H * scale) / 2;
   ctx.beginPath();
-  BOLT_POINTS.forEach(([px, py], i) => {
-    const cx = ox + (px / 24) * inner;
-    const cy = oy + (py / 24) * inner;
-    if (i === 0) ctx.moveTo(cx, cy);
-    else ctx.lineTo(cx, cy);
-  });
-  ctx.closePath();
-  ctx.strokeStyle = P.onAccent;
-  ctx.lineWidth = 2.4;
-  ctx.stroke();
+  for (const poly of LOGO_POLYGONS) {
+    poly.forEach(([px, py], i) => {
+      if (i === 0) ctx.moveTo(ox + px * scale, oy + py * scale);
+      else ctx.lineTo(ox + px * scale, oy + py * scale);
+    });
+    ctx.closePath();
+  }
+  ctx.fillStyle = KARMABOX_LOGO_GREEN;
+  ctx.fill("evenodd");
   ctx.restore();
 }
 
@@ -1001,7 +980,7 @@ export function paintShareCard(
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   const logo = 40;
-  drawLogo(ctx, P, PAD, PAD - 24, logo);
+  drawLogo(ctx, PAD, PAD - 24, logo);
   ctx.font = font(700, 26);
   ctx.fillStyle = P.textStrong;
   const wordX = PAD + logo + 14;

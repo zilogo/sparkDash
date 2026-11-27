@@ -11,3 +11,28 @@ export const KARMABOX_LOGO_PATH =
 export const KARMABOX_LOGO_PATH_SIMPLE = KARMABOX_LOGO_PATH.slice(0, KARMABOX_LOGO_PATH.indexOf("z") + 1);
 /** Logo green, as measured on the brand file. */
 export const KARMABOX_LOGO_GREEN = "#00da90";
+
+/** Logo tile behind the mark (`--logo-tile` in index.css). */
+export const KARMABOX_LOGO_TILE = "#0c1f18";
+
+/**
+ * The path as absolute polygons (one per subpath), for painters without SVG
+ * paths such as the share-card canvas; fill them with the even-odd rule.
+ */
+export function karmaboxLogoPolygons(path: string = KARMABOX_LOGO_PATH): Array<Array<[number, number]>> {
+  const polygons: Array<Array<[number, number]>> = [];
+  for (const sub of path.split("z")) {
+    const nums = sub.replace(/[Ml]/g, " ").trim().split(/\s+/).filter(Boolean).map(Number);
+    if (nums.length < 6) continue;
+    let x = nums[0];
+    let y = nums[1];
+    const poly: Array<[number, number]> = [[x, y]];
+    for (let i = 2; i + 1 < nums.length; i += 2) {
+      x += nums[i];
+      y += nums[i + 1];
+      poly.push([x, y]);
+    }
+    polygons.push(poly);
+  }
+  return polygons;
+}

@@ -872,7 +872,7 @@ sparkDash/
 │   ├── secretsStore.js  Encrypted password persistence
 │   └── validate.js      Host/user validation (SSRF-minded)
 ├── config/              Runtime state (volume; secrets gitignored)
-├── assets/              Logo (bolt.svg) and legacy media
+├── assets/              Logo (karmabox-logo.svg) and legacy media
 ├── .github/             README screenshot and Showcase video; image publish workflow
 ├── Dockerfile           Production multi-stage arm64
 ├── docker-compose.yml   Production

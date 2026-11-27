@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import boltSvg from "../../../assets/bolt.svg?raw";
+import logoSvg from "../../../assets/karmabox-logo.svg?raw";
+import { KARMABOX_LOGO_PATH, karmaboxLogoPolygons } from "../ui/karmaboxLogoPaths";
 import type { DecodeBenchJob, PrefillBenchJob, QualityBenchJob } from "../../api/types";
 import {
-  BOLT_POINTS,
   SHARE_CARD_MIN_HEIGHT,
   SHARE_CARD_WIDTH,
   buildDecodeShareCard,
@@ -366,23 +366,28 @@ describe("share card painter", () => {
     expect(ctx.fillRects[0]).toEqual([0, 0, SHARE_CARD_WIDTH, shareCardHeight(card)]);
   });
 
-  it("draws the brand tile with the bolt outlined in the on-accent colour", () => {
+  it("draws the KarmaBox logo in its green on the green-black tile, holes cut with the even-odd rule", () => {
     const ctx = fakeContext();
+    const fills: Array<{ style: string; rule: unknown }> = [];
+    ctx.fill = ((rule?: unknown) => fills.push({ style: String(ctx.fillStyle), rule })) as typeof ctx.fill;
     paintShareCard(ctx, buildDecodeShareCard(decodeJob(), { llmPort: 8888, modelId: null }));
-    const bolt = ctx.strokes.find((s) => s.color.startsWith("#1c1404"));
-    expect(bolt).toBeDefined();
-    // Start point, the five interior vertices, and the closing repeat.
-    expect(bolt!.points).toHaveLength(BOLT_POINTS.length + 1);
-    expect(bolt!.points[0]).toEqual(bolt!.points[bolt!.points.length - 1]);
+    expect(fills.some((f) => f.style === "#0c1f18")).toBe(true);
+    expect(fills).toContainEqual({ style: "#00da90", rule: "evenodd" });
   });
 
-  it("keeps the brand mark in step with assets/bolt.svg", () => {
-    const d = boltSvg.match(/\sd="([^"]+)"/)?.[1];
-    expect(d, "assets/bolt.svg should still carry a path").toBeTruthy();
-    // The polygon in benchShareCard.ts is these same vertices, so a redrawn mark
-    // has to update BOLT_POINTS (and this test) rather than drift silently.
-    expect(d).toBe("M13 2L3 14h9l-1 8 10-12h-9l1-8z");
-    expect(BOLT_POINTS.flat()).toEqual([13, 2, 3, 14, 12, 14, 11, 22, 21, 10, 12, 10]);
+  it("keeps the logo in step with assets/karmabox-logo.svg", () => {
+    const d = logoSvg.match(/\sd="([^"]+)"/)?.[1];
+    expect(d, "assets/karmabox-logo.svg should still carry a path").toBeTruthy();
+    expect(d).toBe(KARMABOX_LOGO_PATH);
+    // One outline and its five holes, each a closed polygon inside the view box.
+    const polygons = karmaboxLogoPolygons();
+    expect(polygons).toHaveLength(6);
+    for (const [x, y] of polygons.flat()) {
+      expect(x).toBeGreaterThanOrEqual(-1);
+      expect(x).toBeLessThanOrEqual(1601);
+      expect(y).toBeGreaterThanOrEqual(-1);
+      expect(y).toBeLessThanOrEqual(1524);
+    }
   });
 
   it("survives a job with no results yet", () => {
