@@ -8,14 +8,14 @@ const THEME_CYCLE: Theme[] = ["white", "light", "dark", "oled", "karmabox-light"
 const STORAGE_KEY = "sparkdash-theme";
 
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "karmabox-dark";
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if ((stored as Theme | null) && THEME_CYCLE.includes(stored as Theme)) return stored as Theme;
   } catch {
     /* storage blocked (private mode): use the default */
   }
-  return "dark";
+  return "karmabox-dark";
 }
 
 export function ThemeSwitch() {

@@ -96,7 +96,7 @@ function readTheme(): ThemeId {
   } catch {
     /* storage can throw in private windows */
   }
-  return "dark";
+  return "karmabox-dark";
 }
 
 /** Apply a theme the same way ThemeSwitch does, then tell it to resync. */
