@@ -17,6 +17,8 @@ export const SITE_GATEWAY_PREFIX = "sitegw:";
 export const COST_ID = "__cost__";
 /** Kiosk wall display: rendered outside the dashboard shell (useAppRoute), so the app never navigates to it in place. */
 export const KIOSK_ID = "__kiosk__";
+/** Read-only exhibition-hall board at /display: rendered outside the dashboard shell, no sidebar. */
+export const DISPLAY_ID = "__display__";
 /** Benchmark pages: the active id is this prefix + the benchmark type (decode, tool-eval, …). */
 export const BENCH_PREFIX = "__bench__:";
 
@@ -30,6 +32,7 @@ const FIXED_PATHS: Record<string, string> = {
   [SITE_GATEWAY_ID]: "/site-gateway",
   [COST_ID]: "/cost",
   [KIOSK_ID]: "/kiosk",
+  [DISPLAY_ID]: "/display",
 };
 
 export function siteGatewayDetailId(gatewayId: string): string {

@@ -42,6 +42,7 @@ Monitored units run **Linux**, **macOS**, or **Windows** (a Windows PC with an N
 - [Tailscale Serve (HTTPS)](#tailscale-serve-https)
 - [Mobile PWA (install on a phone)](#mobile-pwa-install-on-a-phone)
 - [Kiosk (wall display)](#kiosk-wall-display)
+- [Display board](#display-board)
 - [Glance integration](#glance-integration)
 - [Quality bench](#quality-bench)
 - [Prometheus](#prometheus)
@@ -141,6 +142,7 @@ Full history: [CHANGELOG.md](./CHANGELOG.md)
 | **Quality benchmark** | Fixed, seeded quality suite (QA, reasoning, arithmetic, state tracking, GSM8K, MMLU, plus optional instruction following and long-context recall) at temperature 0; per-category and overall score; last 30 runs kept; paired compare with McNemar p-value. Same remote targeting as decode |
 | **Prompt Showcase** | Full-page multi-terminal LLM streaming demo (up to 32 prompts) with live tok/s and copy-out |
 | **Kiosk** | `/kiosk`: a full-screen wall display with no menus — fleet totals, a large-type card per unit with a 30-minute trace, and the active alerts, on one screen (see [Kiosk](#kiosk-wall-display)) |
+| **Display board** | `/display`: a read-only 1920×1080 exhibition board — today's tokens (UTC+8), model and site mix, China map, cluster ring, 24-hour load and the live event stream (see [Display board](#display-board)) |
 | **LLM inference health** | KV cache free/pool (vLLM `cache_config_info` token and byte size; usage % when the pool size is absent), run/wait queue, TTFT/E2E/ITL p95, preemptions, prefix cache, MTP accept from Prometheus `/metrics` (vLLM and q27; q27 FIFO-queues so the Requests tile reads “N run” without a wait gauge) |
 | **Multiple LLM ports** | Monitor several LLM servers on different ports simultaneously — each gets its own panel with independent backend detection and metrics |
 | **GPU processes** | See the top GPU processes by VRAM usage directly in the GPU panel, including process name and memory allocation |
@@ -396,6 +398,28 @@ URL flags choose the layout without touching settings:
 | `?fit=scroll` | Cards of a fixed 3:2 shape that scroll, instead of fitting one screen (`shrink`, the default) |
 | `?cols=N` | A fixed number of columns (1–8) instead of the layout that gives the largest cards |
 | `?theme=oled` | A theme for this screen only (`white`, `light`, `dark`, `oled`); it is not saved |
+
+## Display board
+
+Open **`/display`** on an exhibition-hall screen. It renders a fixed 1920×1080 board scaled to the window (letterboxed on anything else), with no sidebar, no menus and no control that could change the fleet: the page only reads.
+
+| Panel | Source |
+|-------|--------|
+| Today's tokens, input / output / cache-hit rate, 72-hour hourly curve, current throughput | `GET /api/llm-token-totals/history`; throughput is the live `generationTps` sum over serving units in the snapshot WebSocket |
+| In-flight / queued requests, KV-cache occupancy, gateway requests and 5xx share ("已上报 x/N Gateway") | snapshot (`requestsRunning`, `requestsWaiting`, `kvCacheUsage`) and `GET /api/site-gateways` (ops-mode gateways only; the others have no traffic window) |
+| Model mix, site mix | hourly token history, grouped by `modelId` and by each unit's `group` |
+| China map | one marker per site from `src/display/sites.ts`: circle = running, triangle = degraded, square = offline. Outline: Natural Earth 1:50m admin-0, public domain, simplified to ≈20 KB |
+| Clusters, nodes, GPUs, current power | snapshot; power from `GET /api/fleet-energy` (`currentWatts30s`) |
+| Last 24 h load | hourly token history (gold area) and `GET /api/fleet-energy/history` (green dashed line) |
+| Cluster ring | head + its workers by `workerHeadId`; standalone units count as their own cluster. Running = the head's LLM answers and every member is online; degraded = a member is offline or the head's LLM does not answer; offline = the head is offline |
+| Event stream | `GET /api/alerts` (active alerts first) and `GET /api/events?limit=12` |
+| Offline strip, coverage badge | snapshot; coverage is live telemetry received / units shown, so *115/123* means eight units are offline or not answering |
+
+"Today" is the **China standard-time (UTC+8) natural day**: the token ledger buckets by UTC, so the board shifts hourly buckets by +8 h before summing. Any figure without data reads "—", never 0.
+
+Sites are configured in **`src/display/sites.ts`**: `group` name → `{ displayName, city, lat, lng }`. Several groups can share one site (the two Beijing exhibition-hall groups do), and groups that are not listed are counted under **其他** without a map point. The debug site `yizhuang_debug` is hidden unless `SHOW_DEBUG_SITES` is turned on.
+
+The board always uses the KarmaBox dark palette (black, gold, logo green) whatever theme the browser saved, and restores that theme when you leave. It has no buttons or links; the only value JavaScript writes is the scale factor.
 
 ## Glance integration
 

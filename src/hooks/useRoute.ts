@@ -1,8 +1,8 @@
 import { withPageTransition } from "./pageTransition";
 import { useEffect, useCallback, useMemo, useState } from "react";
-import { KIOSK_ID, idToPath, pathToId } from "../constants";
+import { DISPLAY_ID, KIOSK_ID, idToPath, pathToId } from "../constants";
 
-export type RouteMode = "app" | "showcase" | "kiosk";
+export type RouteMode = "app" | "showcase" | "kiosk" | "display";
 
 export interface AppRoute {
   mode: RouteMode;
@@ -12,6 +12,7 @@ export interface AppRoute {
 
 function parsePath(pathname: string): AppRoute {
   if (pathToId(pathname) === KIOSK_ID) return { mode: "kiosk", showcaseSparkId: null };
+  if (pathToId(pathname) === DISPLAY_ID) return { mode: "display", showcaseSparkId: null };
   const showcase = pathname.match(/^\/showcase\/([^/]+)/);
   if (showcase) {
     return {
@@ -55,6 +56,7 @@ export interface RouteActions {
  *   /bench/:type           → benchmark page
  *   /showcase/:id          → full-screen showcase (handled separately via useAppRoute)
  *   /kiosk                 → wall display (handled separately via useAppRoute)
+ *   /display               → read-only exhibition board (handled separately via useAppRoute)
  *
  * The initial id comes from `initialActiveId()` in constants (pass it to the state's initialiser).
  * `navigate(id)` updates the URL and the active id; Back/forward work via popstate.

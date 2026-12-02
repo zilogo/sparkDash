@@ -21,6 +21,7 @@ import { OverviewPage } from "./components/OverviewPage/OverviewPage";
 import { ShowcasePage } from "./components/ShowcasePage/ShowcasePage";
 import { ShowcaseView } from "./components/ShowcasePage/ShowcaseView";
 import { KioskPage } from "./components/KioskPage/KioskPage";
+import { DisplayPage } from "./components/DisplayPage/DisplayPage";
 import { ThemeSwitch } from "./components/ThemeSwitch";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { HarnessWizard } from "./components/HarnessWizard";
@@ -735,6 +736,8 @@ function App() {
         <ShowcasePage sparkId={route.showcaseSparkId} />
       ) : route.mode === "kiosk" ? (
         <KioskPage />
+      ) : route.mode === "display" ? (
+        <DisplayPage />
       ) : (
         <DashboardApp />
       )}
