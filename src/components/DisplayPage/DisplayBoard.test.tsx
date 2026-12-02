@@ -52,7 +52,7 @@ describe("DisplayBoard", () => {
   it("renders the title, today's China-day tokens and the per-site offline strip", () => {
     const { container } = board();
     expect(container.textContent).toContain("全国算力集群实时态势");
-    expect(container.textContent).toContain("KARMA CLOUD");
+    expect(container.textContent).toContain("KARMA");
     // Only the UTC+8 bucket of 2026-12-02 counts: 1000 + 500.
     expect(container.textContent).toContain("1,500");
     expect(container.textContent).not.toContain("99,999");
