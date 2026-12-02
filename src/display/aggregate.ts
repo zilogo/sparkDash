@@ -190,6 +190,8 @@ export function inferenceRollup(sparks: readonly SparkSnapshot[]): InferenceRoll
 }
 
 export interface GatewayRollup {
+  /** Display name of this rollup (empty for the fleet-wide total). */
+  name: string;
   /** Every configured gateway. */
   configured: number;
   /** Ops-mode gateways that answered with a traffic window: only these report requests. */
@@ -198,25 +200,44 @@ export interface GatewayRollup {
   status5xx: number | null;
   /** 5xx / requests over the reporting gateways' windows; null with no requests or no report. */
   errorRate: number | null;
+  /** Fleet GPU power when this rollup was built from the snapshot; null here. */
+  watts: number | null;
 }
 
-export function gatewayRollup(list: SiteGatewayList | null | undefined): GatewayRollup {
+export function gatewayRollup(list: SiteGatewayList | null | undefined, lastUpdated: Record<string, GatewayRollup> = {}): GatewayRollup {
+  // Each configured gateway keeps its own last report. A polling refresh that comes back with a
+  // gateway in liveness mode (or a null window, which /api/site-gateways returns for a gateway whose
+  // probe has not run yet) must not hide what that gateway reported a minute ago, and one slow
+  // gateway must not blank the panel the way a summed 30 s window does.
   const gateways = list?.gateways ?? [];
-  let reporting = 0;
-  let requests: number | null = null;
-  let status5xx: number | null = null;
-  for (const gateway of gateways) {
-    if (gateway.mode !== "ops" || gateway.requests == null) continue;
-    reporting += 1;
-    requests = (requests ?? 0) + gateway.requests;
-    if (gateway.status5xx != null) status5xx = (status5xx ?? 0) + gateway.status5xx;
+  const merged = gateways.map((g) => {
+    const fresh: GatewayRollup = {
+      name: g.name,
+      configured: 1,
+      reporting: g.mode === "ops" && g.requests != null ? 1 : 0,
+      requests: g.mode === "ops" ? g.requests ?? null : null,
+      status5xx: g.mode === "ops" ? g.status5xx ?? null : null,
+      errorRate: null,
+      watts: null,
+    };
+    const key = g.url || g.id || g.name;
+    if (fresh.reporting) { lastUpdated[key] = fresh; return fresh; }
+    return lastUpdated[key] ?? fresh;
+  });
+  let reporting = 0, requests: number | null = null, status5xx: number | null = null;
+  for (const m of merged) {
+    reporting += m.reporting;
+    if (m.requests != null) requests = (requests ?? 0) + m.requests;
+    if (m.status5xx != null) status5xx = (status5xx ?? 0) + m.status5xx;
   }
   return {
+    name: "",
     configured: gateways.length,
     reporting,
     requests,
     status5xx,
     errorRate: requests != null && requests > 0 && status5xx != null ? status5xx / requests : null,
+    watts: null,
   };
 }
 
@@ -320,6 +341,7 @@ export function offlineBySite(sparks: readonly SparkSnapshot[]): OfflineGroup[] 
 
 export interface SiteRollup {
   key: string;
+  labelSide?: "left" | "right";
   displayName: string;
   city: string;
   lat: number;
@@ -344,6 +366,7 @@ export function siteRollups(
   for (const site of sites) {
     rollups.set(site.key, {
       key: site.key,
+      labelSide: site.labelSide,
       displayName: site.displayName,
       city: site.city,
       lat: site.lat,
@@ -410,6 +433,25 @@ export function siteRollups(
   return list;
 }
 
+/**
+ * Summed GPU board draw of every online unit that reports power, in watts; null when none does.
+ * Used when /api/fleet-energy answers null (it does whenever one unit's sample is stale, which
+ * would otherwise blank the KPI for any single offline node).
+ */
+function snapshotWatts(sparks: readonly SparkSnapshot[]): number | null {
+  let sum = 0;
+  let seen = false;
+  for (const spark of sparks) {
+    const gpu = spark.metrics.gpu;
+    const draw = gpu?.power?.draw;
+    if (spark.online && gpu?.metricAvailability?.powerDraw !== false && typeof draw === "number" && Number.isFinite(draw)) {
+      sum += draw;
+      seen = true;
+    }
+  }
+  return seen ? sum : null;
+}
+
 export interface FleetKpis {
   onlineSites: number;
   totalSites: number;
@@ -423,8 +465,10 @@ export interface FleetKpis {
 export function fleetKpis(sparks: readonly SparkSnapshot[], energy: FleetEnergy | null | undefined): FleetKpis {
   // A "site" is one group: the units of a group report as one site on the board, so the KPI counts
   // sites, not head+worker clusters (a standalone unit is not a cluster).
-  const groupKeys = new Set(sparks.map((s) => s.group ?? ""));
-  const onlineGroupKeys = new Set(sparks.filter((s) => s.online).map((s) => s.group ?? ""));
+  const siteKey = (s: SparkSnapshot) => siteForGroup(s.group)?.key ?? (s.group ? `__other__:${s.group}` : "__other__");
+  const visible = sparks.filter((s) => isUnitVisible(s));
+  const groupKeys = new Set(visible.map(siteKey));
+  const onlineGroupKeys = new Set(visible.filter((s) => s.online).map(siteKey));
   let gpuCount = 0;
   for (const spark of sparks) {
     const gpu = spark.metrics.gpu;
@@ -437,7 +481,10 @@ export function fleetKpis(sparks: readonly SparkSnapshot[], energy: FleetEnergy 
     onlineNodes: sparks.filter((s) => s.online).length,
     totalNodes: sparks.length,
     gpuCount,
-    currentWatts: typeof energy?.currentWatts30s === "number" ? energy.currentWatts30s : null,
+    currentWatts:
+      typeof energy?.currentWatts30s === "number"
+        ? energy.currentWatts30s
+        : snapshotWatts(sparks),
   };
 }
 

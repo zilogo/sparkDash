@@ -20,13 +20,15 @@ export interface DisplaySite {
   lng: number;
   /** Debug-only site, hidden unless SHOW_DEBUG_SITES is on. */
   debug?: boolean;
+  /** Which side of the marker its label sits on; "right" when omitted. Use "left" for a site next to a neighbour. */
+  labelSide?: "left" | "right";
 }
 
 export const DISPLAY_SITES: Record<string, DisplaySite> = {
   "国贸": { key: "guomao", displayName: "国贸", city: "北京", lat: 39.909, lng: 116.461 },
   "北京展厅": { key: "beijing-showroom", displayName: "展厅", city: "北京", lat: 39.904, lng: 116.407 },
   "北京展厅karma-media-pool": { key: "beijing-showroom", displayName: "展厅", city: "北京", lat: 39.904, lng: 116.407 },
-  "邢台": { key: "xingtai", displayName: "邢台", city: "邢台", lat: 37.071, lng: 114.505 },
+  "邢台": { key: "xingtai", displayName: "邢台", city: "邢台", lat: 37.071, lng: 114.505, labelSide: "left" },
   "合肥": { key: "hefei", displayName: "合肥", city: "合肥", lat: 31.821, lng: 117.227 },
   "云南": { key: "yunnan", displayName: "云南", city: "昆明", lat: 25.039, lng: 102.718 },
   "yizhuang_debug": { key: "yizhuang-debug", displayName: "北京调试", city: "北京", lat: 39.795, lng: 116.506, debug: true },

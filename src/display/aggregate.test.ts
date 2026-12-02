@@ -220,7 +220,33 @@ describe("gatewayRollup", () => {
   });
 
   it("reports unknown rather than zero when nothing reports", () => {
-    expect(gatewayRollup(null)).toEqual({ configured: 0, reporting: 0, requests: null, status5xx: null, errorRate: null });
+    expect(gatewayRollup(null)).toEqual({
+      name: "", configured: 0, reporting: 0, requests: null, status5xx: null, errorRate: null, watts: null,
+    });
+  });
+});
+
+describe("gatewayRollup keeps each gateway's last report", () => {
+  const gw = (url: string, mode: "ops" | "liveness", requests: number | null, status5xx: number | null) =>
+    ({ id: url, name: url, url, mode, requests, status5xx }) as never;
+
+  it("counts every configured gateway and only ops-mode ones as reporting", () => {
+    const r = gatewayRollup({ enabled: true, gateways: [gw("a", "ops", 10, 1), gw("b", "liveness", null, null), gw("c", "ops", 30, 3)] } as never);
+    expect(r).toMatchObject({ configured: 3, reporting: 2, requests: 40, status5xx: 4 });
+    expect(r.errorRate).toBeCloseTo(0.1);
+  });
+
+  it("does not blank a gateway that flips to a null window on the next refresh", () => {
+    const memory: Record<string, never> = {};
+    gatewayRollup({ enabled: true, gateways: [gw("a", "ops", 10, 1)] } as never, memory);
+    const again = gatewayRollup({ enabled: true, gateways: [gw("a", "ops", null, null)] } as never, memory);
+    expect(again).toMatchObject({ configured: 1, reporting: 1, requests: 10, status5xx: 1 });
+  });
+
+  it("says nothing is reported when no gateway ever answered with a window", () => {
+    expect(gatewayRollup({ enabled: true, gateways: [gw("a", "liveness", null, null)] } as never)).toMatchObject({
+      configured: 1, reporting: 0, requests: null, errorRate: null,
+    });
   });
 });
 
@@ -289,11 +315,17 @@ describe("siteRollups", () => {
 });
 
 describe("fleetKpis", () => {
-  it("counts GPUs per unit and reads power from fleet energy, unknown when absent", () => {
-    const fleet = [spark("a"), spark("b", { online: false })];
-    const kpis = fleetKpis(fleet, null);
-    expect(kpis).toMatchObject({ onlineNodes: 1, totalNodes: 2, gpuCount: 2, currentWatts: null });
-    expect(fleetKpis(fleet, { currentWatts30s: 1240 } as never).currentWatts).toBe(1240);
+  it("counts GPUs per unit; fleet energy wins, then summed snapshot draw, else unknown", () => {
+    const fleet = [spark("a", { power: 61.5 }), spark("b", { online: false })];
+    // fleet-energy answers: use it.
+    expect(fleetKpis(fleet, { currentWatts30s: 1240 } as never)).toMatchObject({
+      onlineNodes: 1, totalNodes: 2, gpuCount: 2, currentWatts: 1240,
+    });
+    // fleet-energy is null (one stale node blanks it): fall back to the online units' summed GPU draw.
+    expect(fleetKpis(fleet, null).currentWatts).toBe(61.5);
+    expect(fleetKpis([spark("a", { power: 61.5 }), spark("b", { power: 38.5 }), spark("c", { online: false, power: 99 })], null).currentWatts).toBe(100);
+    // nothing reports power: unknown, never zero.
+    expect(fleetKpis([spark("z", { power: null })], null).currentWatts).toBeNull();
   });
 });
 

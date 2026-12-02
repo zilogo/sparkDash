@@ -20,7 +20,7 @@ const STATE_LABEL: Record<SiteRollup["state"], string> = {
 export function DisplayMap({ sites }: { sites: SiteRollup[] }) {
   const mapped = useMemo(() => sites.filter((s) => s.key !== "__other__" && s.nodes > 0), [sites]);
   const markers = useMemo(
-    () => siteMarkers(mapped.map((s) => ({ key: s.key, displayName: s.displayName, city: s.city, lat: s.lat, lng: s.lng }))),
+    () => siteMarkers(mapped.map((s) => ({ key: s.key, displayName: s.displayName, city: s.city, lat: s.lat, lng: s.lng, labelSide: s.labelSide }))),
     [mapped]
   );
   const byKey = useMemo(() => new Map(mapped.map((s) => [s.key, s])), [mapped]);

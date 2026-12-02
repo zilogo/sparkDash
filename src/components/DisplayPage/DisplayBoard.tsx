@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import type {
   ActivityEvent,
   AlertInstance,
@@ -81,7 +81,10 @@ export function DisplayBoard({
   const sparks = useMemo(() => visibleSparks(allSparks), [allSparks]);
   const kpis = useMemo(() => fleetKpis(sparks, fleetEnergy), [sparks, fleetEnergy]);
   const inference = useMemo(() => inferenceRollup(sparks), [sparks]);
-  const gateway = useMemo(() => gatewayRollup(gateways), [gateways]);
+  // Per-gateway memory: a refresh that reports a gateway as liveness-mode or with a null window
+  // keeps that gateway's last ops report instead of blanking the panel.
+  const gatewayMemory = useRef<Record<string, ReturnType<typeof gatewayRollup>>>({});
+  const gateway = useMemo(() => gatewayRollup(gateways, gatewayMemory.current), [gateways]);
   const today = useMemo(() => todayTokens(tokenHistory, now), [tokenHistory, now]);
   const models = useMemo(() => modelDistribution(tokenHistory, now), [tokenHistory, now]);
   const tokens72 = useMemo(() => hourlyTokenSeries(tokenHistory, now, 72), [tokenHistory, now]);
@@ -106,7 +109,7 @@ export function DisplayBoard({
     display: formatCompact(m.tokens),
   }));
 
-  const siteRows = sites.slice(0, 7);
+  const siteRows = sites;
 
   return (
     <div className="display" role="main" aria-label={`${DISPLAY_BRAND} ${DISPLAY_TITLE}，大屏展示，只读`}>
@@ -217,9 +220,12 @@ export function DisplayBoard({
                   <span className="display-gateway__value is-warn">{formatPercent(gateway.errorRate)}</span>
                 </div>
                 <span className="display-gateway__coverage">
-                  {gateway.configured === 0
+                  {gateways == null
+                    ? "读取 Gateway 中…"
+                    : gateway.configured === 0
                     ? "未配置 Gateway"
-                    : `已上报 ${formatNumber(gateway.reporting)}/${formatNumber(gateway.configured)} Gateway`}
+                    : `已上报 ${formatNumber(gateway.reporting)}/${formatNumber(gateway.configured)} Gateway`
+                      + (gateway.reporting < gateway.configured ? "（其余仅存活探测）" : "")}
                 </span>
               </div>
             </div>
@@ -283,10 +289,14 @@ export function DisplayBoard({
             <div className="display-kpi">
               <span className="display-kpi__label">当前总功率</span>
               <span className="display-kpi__value">
-                {formatNumber(kpis.currentWatts)}
-                <small>W</small>
+                {kpis.currentWatts != null && kpis.currentWatts >= 1000
+                  ? formatDecimal(kpis.currentWatts / 1000, 2)
+                  : formatNumber(kpis.currentWatts)}
+                <small>{kpis.currentWatts != null && kpis.currentWatts >= 1000 ? "kW" : "W"}</small>
               </span>
-              <span className="display-kpi__sub">近 30 秒</span>
+              <span className="display-kpi__sub">
+                {fleetEnergy?.currentWatts30s != null ? "近 30 秒" : "各节点 GPU 功耗累加"}
+              </span>
             </div>
           </div>
 

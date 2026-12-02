@@ -758,7 +758,7 @@
   grid-template-columns: 74px 16px 168px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  padding: 6px 2px;
+  padding: 3px 2px;
   border-bottom: 1px solid color-mix(in srgb, var(--display-line) 60%, transparent);
   font-size: 13px;
 }
@@ -933,6 +933,8 @@
   gap: 2px;
   flex: 1;
   min-height: 0;
+  /* Every site row is shown; on a shorter panel the list scrolls instead of clipping the last row. */
+  overflow-y: auto;
 }
 
 .display-sites__row {

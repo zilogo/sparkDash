@@ -20,3 +20,18 @@ describe("fleet KPIs count sites, not clusters", () => {
     expect(k.onlineSites).toBe(1);
   });
 });
+
+import { siteMarkers } from "./map";
+
+describe("map labels", () => {
+  it("puts a left-side site's label on its left and keeps the others on the right", () => {
+    const [a, b] = siteMarkers([
+      { key: "a", displayName: "A", city: "X", lat: 37, lng: 114.5, labelSide: "left" },
+      { key: "b", displayName: "B", city: "Y", lat: 39.9, lng: 116.4 },
+    ]);
+    expect(a.labelAnchor).toBe("end");
+    expect(a.labelDx).toBeLessThan(0);
+    expect(b.labelAnchor).toBe("start");
+    expect(b.labelDx).toBeGreaterThan(0);
+  });
+});

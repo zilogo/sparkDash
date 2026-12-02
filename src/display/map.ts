@@ -87,7 +87,7 @@ export interface SiteMarker extends MapPoint {
  * another city.
  */
 export function siteMarkers(
-  sites: ReadonlyArray<{ key: string; displayName: string; city?: string; lat: number; lng: number }>
+  sites: ReadonlyArray<{ key: string; displayName: string; city?: string; lat: number; lng: number; labelSide?: "left" | "right" }>
 ): SiteMarker[] {
   // Sites in one city share an anchor even when their configured coordinates differ a little.
   const anchorOf = (site: { key: string; city?: string; lat: number; lng: number }) => site.city || site.key;
@@ -103,10 +103,18 @@ export function siteMarkers(
     const total = anchors.get(anchor) || 1;
     const index = seen.get(anchor) || 0;
     seen.set(anchor, index + 1);
-    if (total <= 1)
-      return { ...base, key: site.key, label: site.displayName, fanned: false, labelDx: 16, labelDy: 6, labelAnchor: "start" };
+    if (total <= 1) {
+      // A lone site normally labels to the right; a site next to a neighbour can ask for the left.
+      const left = site.labelSide === "left";
+      return {
+        ...base, key: site.key, label: site.displayName, fanned: false,
+        labelDx: left ? -16 : 16, labelDy: 6, labelAnchor: left ? "end" : "start",
+      };
+    }
+    // A wider fan and bigger radius: labels for sites in the same city (e.g. the two Beijing sites)
+    // used to overlap each other and their own marker.
     const angle = -Math.PI / 2 + (index * Math.PI * 2) / total;
-    const radius = 30;
+    const radius = 46;
     // Fan around the city centre; the first label goes left, the second right, later ones alternate above/below.
     const left = index % 2 === 0;
     return {
@@ -115,8 +123,8 @@ export function siteMarkers(
       key: site.key,
       label: site.displayName,
       fanned: true,
-      labelDx: left ? -16 : 16,
-      labelDy: index > 1 ? (index % 2 === 0 ? -8 : 24) : 6,
+      labelDx: left ? -30 : 30,
+      labelDy: index > 1 ? (index % 2 === 0 ? -14 : 30) : 4,
       labelAnchor: left ? "end" : "start",
     };
   });
