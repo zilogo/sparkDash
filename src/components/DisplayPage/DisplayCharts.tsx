@@ -200,7 +200,7 @@ export function StateRing({ segments, total }: { segments: RingSegment[]; total:
   return (
     <div className="display-ring">
       <div className="display-ring__chart">
-        <svg className="display-ring__svg" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`集群总数 ${total}`}>
+        <svg className="display-ring__svg" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`站点总数 ${total}`}>
           <circle className="display-ring__track" cx={SIZE / 2} cy={SIZE / 2} r={R} strokeWidth={STROKE} />
           {segments.map((seg) => {
             const fraction = total > 0 ? seg.value / total : 0;
@@ -226,7 +226,7 @@ export function StateRing({ segments, total }: { segments: RingSegment[]; total:
         </svg>
         <div className="display-ring__center">
           <span className="display-ring__total">{formatNumber(total)}</span>
-          <span className="display-ring__caption">集群总数</span>
+          <span className="display-ring__caption">站点总数</span>
         </div>
       </div>
       <div className="display-ring__legend">

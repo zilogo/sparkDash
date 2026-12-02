@@ -411,8 +411,8 @@ export function siteRollups(
 }
 
 export interface FleetKpis {
-  onlineClusters: number;
-  totalClusters: number;
+  onlineSites: number;
+  totalSites: number;
   onlineNodes: number;
   totalNodes: number;
   gpuCount: number;
@@ -421,7 +421,10 @@ export interface FleetKpis {
 }
 
 export function fleetKpis(sparks: readonly SparkSnapshot[], energy: FleetEnergy | null | undefined): FleetKpis {
-  const clusters = clusterRollups(sparks);
+  // A "site" is one group: the units of a group report as one site on the board, so the KPI counts
+  // sites, not head+worker clusters (a standalone unit is not a cluster).
+  const groupKeys = new Set(sparks.map((s) => s.group ?? ""));
+  const onlineGroupKeys = new Set(sparks.filter((s) => s.online).map((s) => s.group ?? ""));
   let gpuCount = 0;
   for (const spark of sparks) {
     const gpu = spark.metrics.gpu;
@@ -429,8 +432,8 @@ export function fleetKpis(sparks: readonly SparkSnapshot[], energy: FleetEnergy 
     else if (gpu || spark.hardware.gpuChip) gpuCount += 1;
   }
   return {
-    onlineClusters: clusters.total - clusters.counts.offline,
-    totalClusters: clusters.total,
+    onlineSites: onlineGroupKeys.size,
+    totalSites: groupKeys.size,
     onlineNodes: sparks.filter((s) => s.online).length,
     totalNodes: sparks.length,
     gpuCount,

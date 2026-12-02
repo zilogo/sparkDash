@@ -10,7 +10,6 @@ import type {
 } from "../../api/types";
 import {
   DISPLAY_TZ,
-  clusterRollups,
   coverage,
   eventRows,
   fleetKpis,
@@ -80,7 +79,6 @@ export function DisplayBoard({
   alerts,
 }: DisplayBoardProps) {
   const sparks = useMemo(() => visibleSparks(allSparks), [allSparks]);
-  const clusters = useMemo(() => clusterRollups(sparks), [sparks]);
   const kpis = useMemo(() => fleetKpis(sparks, fleetEnergy), [sparks, fleetEnergy]);
   const inference = useMemo(() => inferenceRollup(sparks), [sparks]);
   const gateway = useMemo(() => gatewayRollup(gateways), [gateways]);
@@ -90,6 +88,13 @@ export function DisplayBoard({
   const tokens24 = useMemo(() => hourlyTokenSeries(tokenHistory, now, 24), [tokenHistory, now]);
   const power24 = useMemo(() => hourlyPowerSeries(energyHistory, now, 24), [energyHistory, now]);
   const sites = useMemo(() => siteRollups(sparks, tokenHistory, now), [sparks, tokenHistory, now]);
+  // Site states come from the per-group rollups (mapped groups only; "其他" is not a named site).
+  const siteState = useMemo(() => {
+    const counts = { running: 0, degraded: 0, offline: 0 };
+    const named = sites.filter((x) => x.key !== "__other__");
+    for (const x of named) counts[x.state] += 1;
+    return { counts, total: named.length };
+  }, [sites]);
   const offline = useMemo(() => offlineBySite(sparks), [sparks]);
   const cov = useMemo(() => coverage(sparks), [sparks]);
   const stream = useMemo(() => eventRows(alerts, events, 12), [alerts, events]);
@@ -256,11 +261,11 @@ export function DisplayBoard({
             </div>
           </section>
 
-          <div className="display-kpis" aria-label="集群关键指标">
+          <div className="display-kpis" aria-label="站点关键指标">
             <div className="display-kpi">
-              <span className="display-kpi__label">在线集群</span>
-              <span className="display-kpi__value">{formatNumber(kpis.onlineClusters)}</span>
-              <span className="display-kpi__sub">共 {formatNumber(kpis.totalClusters)} 个</span>
+              <span className="display-kpi__label">在线站点</span>
+              <span className="display-kpi__value">{formatNumber(kpis.onlineSites)}</span>
+              <span className="display-kpi__sub">共 {formatNumber(kpis.totalSites)} 个</span>
             </div>
             <div className="display-kpi">
               <span className="display-kpi__label">在线节点</span>
@@ -273,7 +278,7 @@ export function DisplayBoard({
                 {formatNumber(kpis.gpuCount)}
                 <small>张</small>
               </span>
-              <span className="display-kpi__sub">全集群</span>
+              <span className="display-kpi__sub">全部节点</span>
             </div>
             <div className="display-kpi">
               <span className="display-kpi__label">当前总功率</span>
@@ -297,18 +302,18 @@ export function DisplayBoard({
         </div>
 
         <div className="display-col display-col--right">
-          <section className="display-panel" aria-label="集群运行状态">
+          <section className="display-panel" aria-label="站点运行状态">
             <div className="display-panel__head">
-              <h2 className="display-panel__title">集群运行状态</h2>
-              <span className="display-panel__note">按 head + worker 归组</span>
+              <h2 className="display-panel__title">站点运行状态</h2>
+              <span className="display-panel__note">按站点归组</span>
             </div>
             <div className="display-panel__body">
               <StateRing
-                total={clusters.total}
+                total={siteState.total}
                 segments={[
-                  { key: "running", label: "运行中", value: clusters.counts.running, className: "running" },
-                  { key: "degraded", label: "降级", value: clusters.counts.degraded, className: "degraded" },
-                  { key: "offline", label: "离线", value: clusters.counts.offline, className: "offline" },
+                  { key: "running", label: "运行中", value: siteState.counts.running, className: "running" },
+                  { key: "degraded", label: "降级", value: siteState.counts.degraded, className: "degraded" },
+                  { key: "offline", label: "离线", value: siteState.counts.offline, className: "offline" },
                 ]}
               />
             </div>
@@ -351,7 +356,7 @@ export function DisplayBoard({
 
           <section className="display-panel" aria-label="集群事件流">
             <div className="display-panel__head">
-              <h2 className="display-panel__title">集群事件流</h2>
+              <h2 className="display-panel__title">站点事件流</h2>
               <span className="display-panel__note">告警优先 · 实时</span>
             </div>
             <div className="display-panel__body">
