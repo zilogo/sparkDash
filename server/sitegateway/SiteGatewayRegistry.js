@@ -19,7 +19,7 @@ import {
  */
 
 export const ENV_GATEWAY_ID = "env";
-export const MAX_GATEWAYS = 20;
+export const MAX_GATEWAYS = 100;
 const MAX_NAME_CHARS = 64;
 const POLL_TICK_MS = 5_000;
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;

@@ -69,7 +69,7 @@ test("add: validates the URL, derives a unique slug id, persists only {id,name,u
   }
 });
 
-test("name defaults to host:port; reserved ids are never issued; at most 20 gateways", () => {
+test("name defaults to host:port; reserved ids are never issued; the gateway count is capped", () => {
   const { registry, cleanup } = setup();
   try {
     assert.equal(registry.add({ url: "http://10.0.0.1:8200" }).name, "10.0.0.1:8200");
