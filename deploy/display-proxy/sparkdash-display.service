@@ -1,0 +1,27 @@
+[Unit]
+Description=KarmaboxDash read-only display proxy (port 5556)
+After=network-online.target sparkdash.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sparkdash
+Group=sparkdash
+WorkingDirectory=/opt/sparkdash/display-proxy
+# SPARKDASH_TOKEN comes from here; the file is root-only (0600) and systemd hands it to the process.
+EnvironmentFile=/etc/sparkdash.env
+Environment=UPSTREAM=http://127.0.0.1:5555
+Environment=DISPLAY_PORT=5556
+Environment=DISPLAY_HOST=0.0.0.0
+Environment=NODE_PATH=/opt/sparkdash/app/node_modules
+ExecStart=/usr/local/bin/node /opt/sparkdash/display-proxy/display-proxy.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadOnlyPaths=/opt/sparkdash
+
+[Install]
+WantedBy=multi-user.target
